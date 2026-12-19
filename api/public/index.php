@@ -47,6 +47,9 @@ function throttle(string $action): void {
 }
 try {
     $base=dirname(__DIR__);
+    // Chez OVH, www-gaming et rift-gaming-private sont deux dossiers frères.
+    // En local, api/public utilise directement son parent api.
+    if (basename(__DIR__)==='www-gaming') $base.='/rift-gaming-private';
     require $base.'/validate.php';
     $path=getenv('GAMING_CONFIG')?:$base.'/config.php';
     if (!is_file($path)) fail(503,'Service non configuré.');

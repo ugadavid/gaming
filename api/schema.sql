@@ -1,0 +1,29 @@
+-- MySQL 8 · base dédiée, encodage utf8mb4
+CREATE TABLE IF NOT EXISTS rift_boards (
+  seq BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+  author VARCHAR(24) NOT NULL,
+  title VARCHAR(42) NOT NULL,
+  description VARCHAR(180) NOT NULL,
+  plan MEDIUMTEXT NOT NULL,
+  state ENUM('pending','public','hidden') NOT NULL DEFAULT 'pending',
+  created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY gallery_page (state,seq)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rift_scores (
+  seq BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  submission CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+  board VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  player VARCHAR(24) NOT NULL,
+  points BIGINT UNSIGNED NOT NULL,
+  created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  KEY ranking (board,points DESC,seq)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rift_limits (
+  bucket CHAR(64) CHARACTER SET ascii PRIMARY KEY,
+  hits INT UNSIGNED NOT NULL,
+  expires INT UNSIGNED NOT NULL,
+  KEY expiry (expires)
+) ENGINE=InnoDB;

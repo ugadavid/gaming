@@ -6,9 +6,9 @@ Une collection de mini-jeux à lancer dans son navigateur. Depuis l’accueil, c
 
 | Jeu | Genre | Version | Accès |
 | --- | --- | --- | --- |
-| [Rift Arcade](flipper/) | Flipper · 8 plateaux officiels · Créations personnelles · Duel local | 17.0 | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
+| [Rift Arcade](flipper/) | Flipper · 8 plateaux officiels · Créations personnelles · Duel local | 18.0 | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
 
-Les données de jeu restent dans le navigateur. Les parties du site et celles du fichier HTML ouvert sur ton ordinateur sont indépendantes.
+Les données de jeu restent dans le navigateur par défaut. La V18 ajoute une galerie et des classements partagés sur publication volontaire. Voir le [guide de mise en service PHP/MySQL](api/README.md). Les parties du site et celles du fichier HTML ouvert sur ton ordinateur sont indépendantes.
 
 ## Ajouter un jeu
 

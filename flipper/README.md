@@ -1,4 +1,4 @@
-# Rift Arcade · V17.0
+# Rift Arcade · V18.0
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
 
@@ -7,6 +7,15 @@ Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spécia
 [Ouvrir le menu de Rift Arcade](https://ugadavid.github.io/gaming/flipper/) ou [choisir un plateau dans Gaming](https://ugadavid.github.io/gaming/). Le lien **Retour à Gaming** se trouve en haut du menu du jeu.
 
 La version en ligne et le fichier local ont des sauvegardes distinctes. Sur le site, rouvre le menu depuis le même profil de navigateur pour retrouver ta partie.
+
+## Galerie des joueurs
+
+La galerie utilise le [service communautaire](../api/README.md), désactivé jusqu’à sa mise en service. Les huit plateaux et le Workshop restent disponibles indépendamment de ce service.
+
+- Dans **Plateaux**, choisis **Publier dans la galerie** sur ta machine. Vérifie le pseudo, la description et tes droits sur les images. Les autres joueurs pourront conserver et modifier une copie du plateau après validation.
+- Dans **Galerie**, recherche un titre ou un auteur. **Essayer** lance une partie libre. **＋ Ma salle** crée une copie locale indépendante avec son propre record. Les modifications de la copie ne remplacent jamais l’original.
+- À la fin d’une partie sur un plateau officiel ou une version partagée inchangée, enregistre ton score local. Le bouton **Publier aussi en ligne** envoie uniquement le pseudo, le score, la référence du plateau et un identifiant d’envoi. Les anciens scores ne sont pas transmis. Les classements partagés affichent les 50 meilleurs scores déclarés.
+- Dans **Mes publications**, tu peux retirer un plateau depuis ce profil et ce navigateur. Son classement partagé est supprimé. Les copies déjà enregistrées par d’autres joueurs restent disponibles.
 
 ## [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · Arcade personnelle
 

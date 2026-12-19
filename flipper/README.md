@@ -1,6 +1,12 @@
-# Rift Arcade · V21.0
+# Rift Arcade · V22.0
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
+
+## Les passages secrets de la V22
+
+Vise la rampe dorée de **Neon Rift**, la porte **LUNE** sur le bord gauche de **Solar Temple** ou le sas **FOSSE** à droite sur **Abyssal Station**. Dans ces zones, la touche de lancement sert au retour. Une sortie par le bas ramène la bille en jeu et la protège pendant au moins dix secondes.
+
+[Découvrir les trois zones bonus et les nouvelles lumières](../docs/plateaux-v22.md)
 
 ## Jouer en ligne
 

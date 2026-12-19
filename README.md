@@ -6,13 +6,15 @@ Une collection de mini-jeux à lancer dans son navigateur. Depuis l’accueil, c
 
 | Jeu | Genre | Version | Accès |
 | --- | --- | --- | --- |
-| [Rift Arcade](flipper/) | Flipper · 8 plateaux officiels · Créations personnelles · Duel local | [22.1](docs/plateaux-v22.md) | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
+| [Rift Arcade](flipper/) | Flipper · 9 plateaux officiels · Créations personnelles · Duel local | [23.0](docs/blackwake.md) | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
+
+[**Jouer à Blackwake**](https://ugadavid.github.io/gaming/flipper/?plateau=blackwake) · Première escale de la série II. Ouvre le coffre en traversant les deux crânes, repousse les pirates et affronte le Kraken.
 
 Le jeu reste accessible en invité. **Compte Gaming** permet de retrouver sa salle sur un autre ordinateur. Le compte est commun aux jeux, chaque jeu dispose de sa propre sauvegarde. La galerie et les classements publics restent sur publication volontaire. Voir le [guide de mise en service PHP/MySQL](api/V21.md). Les parties du site et celles du fichier HTML ouvert sur ton ordinateur sont indépendantes.
 
 ## Gaming Arena
 
-[Entrer dans l’Arena](https://ugadavid.github.io/gaming/?arena) pour comparer les meilleurs scores, ajouter un ami par son pseudo et le défier sur une des huit machines officielles. Choisis entre **Classique**, **Survie** et **Chrono**. Les invités peuvent consulter le classement mondial. Chaque joueur connecté décide à la fin de sa partie de publier ou de garder son score privé.
+[Entrer dans l’Arena](https://ugadavid.github.io/gaming/?arena) pour comparer les meilleurs scores, ajouter un ami par son pseudo et le défier sur une des huit machines de la série I. Choisis entre **Classique**, **Survie** et **Chrono**. Les invités peuvent consulter le classement mondial. Chaque joueur connecté décide à la fin de sa partie de publier ou de garder son score privé.
 
 [Guide de l’Arena et rapport de tests](docs/arena.md) · [Installation sur OVH](api/V21.md)
 

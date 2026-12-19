@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090919">
 <title>Gaming — Salle d’arcade</title>
-<meta name="description" content="Joue dans ton navigateur. Découvre Rift Arcade et ses huit plateaux de flipper, en solo ou en duel local.">
+<meta name="description" content="Joue dans ton navigateur. Découvre Rift Arcade et ses neuf plateaux de flipper, en solo ou en duel local.">
 <link rel="stylesheet" href="./assets/gaming.css">
 <style>
 #myMachines{margin-top:22px;max-width:100%;width:340px;position:relative;z-index:2}
@@ -18,7 +18,7 @@
 <script src="./assets/gaming-account.js?v=20"></script>
 <script src="./assets/rift-account.js"></script>
 <link rel="stylesheet" href="./assets/gaming-passport.css">
-<script defer src="./assets/passport-games.js"></script>
+<script defer src="./assets/passport-games.js?v=23"></script>
 <script defer src="./assets/passport-art.js"></script>
 <script defer src="./assets/gaming-passport.js?v=21"></script>
 <link rel="stylesheet" href="./assets/arena.css">
@@ -33,7 +33,7 @@
 <div class="copy">
 <div class="meta">Flipper <b>✦</b> 1 à 2 joueurs</div>
 <h2 id="title">RIFT <em>ARCADE</em></h2>
-<p>Explore huit plateaux, pars en campagne ou crée ton propre flipper dans le Workshop.</p>
+<p>Explore neuf plateaux, pars en campagne ou crée ton propre flipper dans le Workshop.</p>
 <div class="actions">
 <a id="play" class="play" href="./flipper/?plateau=neon"><i aria-hidden="true"></i> Jouer</a>
 <a class="menu" id="menu" href="./flipper/">Menu du jeu</a>
@@ -48,7 +48,7 @@
 <div class="art" aria-hidden="true">
 <div class="stars"></div>
 <div class="boards">
-<img class="left" alt="" src="./flipper/previews/solar.webp">
+<img class="left" alt="" src="./flipper/previews/blackwake.webp">
 <img class="right" alt="" src="./flipper/previews/portal.webp">
 <img class="front" alt="" src="./flipper/previews/neon.webp">
 </div>
@@ -67,7 +67,7 @@ const riftStore=window.Gaming?.storage||{getItem:k=>localStorage.getItem(k),setI
 const tables = [
  ['neon','Neon Rift'], ['portal','Portal Labyrinth'], ['park','Wonderland Park'],
  ['tower','Infinity Spire'], ['abyss','Abyssal Station'], ['gravity','Gravity Zero'],
- ['nexus','Chrono Nexus'], ['solar','Solar Temple']
+ ['nexus','Chrono Nexus'], ['solar','Solar Temple'], ['blackwake','Blackwake']
 ];
 const officialCount=tables.length,pick=document.getElementById('myPick');
 let position=0,renderer;

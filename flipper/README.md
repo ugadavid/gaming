@@ -1,4 +1,4 @@
-# Rift Arcade · V19.0
+# Rift Arcade · V20.0
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
 
@@ -7,6 +7,10 @@ Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spécia
 [Ouvrir le menu de Rift Arcade](https://ugadavid.github.io/gaming/flipper/) ou [choisir un plateau dans Gaming](https://ugadavid.github.io/gaming/). Le lien **Retour à Gaming** se trouve en haut du menu du jeu.
 
 La version en ligne et le fichier local ont des sauvegardes distinctes. En invité, rouvre le menu depuis le même profil de navigateur pour retrouver ta partie.
+
+## Gaming Passport
+
+Clique sur **Passeport** en haut de la salle pour retrouver les statistiques de ton profil actif. Dans **Mes jeux**, trie les plateaux par score ou par nombre de parties, puis clique sur un plateau pour jouer. **Journal** regroupe tes dernières parties, tes premières victoires en mission et tes résultats en modes spéciaux. [Voir les règles des tampons et la carte de joueur](../docs/passport.md).
 
 ## Compte Gaming
 

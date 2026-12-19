@@ -7,6 +7,8 @@ return [
     'origins' => ['https://ugadavid.github.io'],
     'limitSecret' => '', // 32 octets aléatoires en hexadécimal
     'moderate' => true,
+    'games' => ['flipper'],
+    'admins' => [], // Identifiants Gaming vérifiés, jamais les pseudos
     'writable' => false,
     'hourly' => ['publish' => 6, 'remove' => 30, 'score' => 120],
 ];

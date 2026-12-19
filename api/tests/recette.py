@@ -8,9 +8,11 @@ from urllib.parse import urlencode
 BASE = "http://127.0.0.1:8761/index.php"
 ORIGIN = "http://127.0.0.1:8760"
 
-def call(action, body=None, expected=200, origin=ORIGIN, method=None, **args):
+def call(action, body=None, expected=200, origin=ORIGIN, method=None, token=None, **args):
     url = BASE + "?" + urlencode(dict(action=action, **args))
     headers = {"Origin": origin}
+    if token:
+        headers["X-Gaming-Session"] = token
     if body is not None:
         headers["Content-Type"] = "application/json"
     data = None if body is None else json.dumps(body).encode()

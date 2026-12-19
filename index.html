@@ -14,10 +14,13 @@
 #myBest{display:block;color:#fbd88b;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
 #board{max-width:clamp(150px,21vw,290px);white-space:normal;overflow-wrap:anywhere;line-height:1.04}
 @media(max-width:760px){#myMachines{order:3;align-self:center;width:86%;margin:-8px 0 20px}#board{max-width:clamp(145px,46vw,215px);min-width:125px}}
-</style></head>
+</style><link rel="stylesheet" href="./assets/gaming-account.css">
+<script src="./assets/gaming-account.js"></script>
+<script src="./assets/rift-account.js"></script>
+</head>
 <body>
 <header><div class="wrap"><div class="brand"><i aria-hidden="true"></i>GAMING</div>
-<a class="git" href="https://github.com/ugadavid/gaming" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗︎</span></a></div></header>
+<button id="gaOpen" hidden aria-haspopup="dialog">◈ Compte Gaming</button><a class="git" href="https://github.com/ugadavid/gaming" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗︎</span></a></div></header>
 <main class="wrap">
 <h1>Choisis ton jeu<span>.</span></h1>
 <section class="game" aria-labelledby="title">
@@ -52,8 +55,9 @@
 </div>
 </section>
 </main>
-<footer class="wrap">Les scores et les sauvegardes restent dans ce navigateur.</footer>
+<footer class="wrap">En invité, ta salle reste dans ce navigateur. Avec Gaming, retrouve-la sur un autre ordinateur.</footer>
 <script>
+const riftStore=window.Gaming?.storage||{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)};
 const tables = [
  ['neon','Neon Rift'], ['portal','Portal Labyrinth'], ['park','Wonderland Park'],
  ['tower','Infinity Spire'], ['abyss','Abyssal Station'], ['gravity','Gravity Zero'],
@@ -105,7 +109,7 @@ choose(0);
 function refreshMenu(){
  let saved=false;
  try{
-  const data=JSON.parse(localStorage.getItem('rift-arcade-identity-v11')),owner=data?.active;
+  const data=JSON.parse(riftStore.getItem('rift-arcade-identity-v11')),owner=data?.active;
   const profile=data?.profiles?.find(q=>q.id===owner);
   const old=tables[position]?.[2]?.id;
   tables.length=officialCount;
@@ -119,7 +123,7 @@ function refreshMenu(){
   if(old)position=Math.max(0,tables.findIndex(t=>t[2]?.id===old));
   document.getElementById('myMachines').hidden=tables.length===officialCount;
   choose(0);
-  saved=!!owner&&!!localStorage.getItem('rift-arcade-suspend-v1:'+owner);
+  saved=!!owner&&!!riftStore.getItem('rift-arcade-suspend-v1:'+owner);
  }catch{}
  document.getElementById('menu').textContent=saved?'Partie en pause':'Menu du jeu';
 }

@@ -12,7 +12,7 @@ def check(public, private):
     public.mkdir(parents=True)
     private.mkdir(exist_ok=True)
     shutil.copyfile(API / "public/index.php", public / "index.php")
-    for name in ("validate.php", "accounts.php", "community.php", "models.json"):
+    for name in ("validate.php", "accounts.php", "community.php", "arena.php", "models.json"):
         shutil.copyfile(API / name, private / name)
     (private / "config.php").write_text(
         "<?php return ['origins'=>['https://test.invalid'],'hourly'=>[]];",

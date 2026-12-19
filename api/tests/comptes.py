@@ -5,7 +5,7 @@ from secrets import token_hex
 
 def main():
     health = call("health")
-    assert health["gaming"] == 19 and health["writable"] and not health["moderated"]
+    assert health["gaming"] == 21 and health["writable"] and not health["moderated"]
     call("register", {"handle":"abcd", "password":"court"}, 422)
     a, b = [dict(handle="Test"+token_hex(5), password=token_hex(15)) for _ in range(2)]
     session = call("register", dict(a, admin=True), 201)

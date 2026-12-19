@@ -1,4 +1,4 @@
-# Rift Arcade · V20.0
+# Rift Arcade · V21.0
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
 
@@ -7,6 +7,10 @@ Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spécia
 [Ouvrir le menu de Rift Arcade](https://ugadavid.github.io/gaming/flipper/) ou [choisir un plateau dans Gaming](https://ugadavid.github.io/gaming/). Le lien **Retour à Gaming** se trouve en haut du menu du jeu.
 
 La version en ligne et le fichier local ont des sauvegardes distinctes. En invité, rouvre le menu depuis le même profil de navigateur pour retrouver ta partie.
+
+## Gaming Arena
+
+Ouvre **Arena** dans la salle ou [accède aux podiums](https://ugadavid.github.io/gaming/flipper/?arena). Lance une partie depuis ce menu pour proposer un score en fin de jeu. Ouvre **Amis** pour inviter un autre joueur, puis **Duels** pour choisir ton adversaire. Une réponse publiée met fin au duel. Les duels locaux et les scores de galerie restent indépendants. [Règles et médailles](../docs/arena.md)
 
 ## Gaming Passport
 

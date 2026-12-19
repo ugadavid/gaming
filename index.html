@@ -7,7 +7,14 @@
 <title>Gaming — Salle d’arcade</title>
 <meta name="description" content="Joue dans ton navigateur. Découvre Rift Arcade et ses huit plateaux de flipper, en solo ou en duel local.">
 <link rel="stylesheet" href="./assets/gaming.css">
-</head>
+<style>
+#myMachines{margin-top:22px;max-width:100%;width:340px;position:relative;z-index:2}
+#myMachines label{display:block;color:#a6fdf1;font-size:13px;font-weight:700;letter-spacing:.09em;margin-bottom:6px}
+#myPick{width:100%;padding:11px 12px;border:1px solid #6b81a7;border-radius:10px;font:700 16px Barlow,sans-serif;color:#f4f6ff;background:#141832}
+#myBest{display:block;color:#fbd88b;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
+#board{max-width:clamp(150px,21vw,290px);white-space:normal;overflow-wrap:anywhere;line-height:1.04}
+@media(max-width:760px){#myMachines{order:3;align-self:center;width:86%;margin:-8px 0 20px}#board{max-width:clamp(145px,46vw,215px);min-width:125px}}
+</style></head>
 <body>
 <header><div class="wrap"><div class="brand"><i aria-hidden="true"></i>GAMING</div>
 <a class="git" href="https://github.com/ugadavid/gaming" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗︎</span></a></div></header>
@@ -21,6 +28,11 @@
 <div class="actions">
 <a id="play" class="play" href="./flipper/?plateau=neon"><i aria-hidden="true"></i> Jouer</a>
 <a class="menu" id="menu" href="./flipper/">Menu du jeu</a>
+</div>
+<div id="myMachines" hidden>
+<label for="myPick">★ MES PLATEAUX</label>
+<select id="myPick"></select>
+<span id="myBest" role="status"></span>
 </div>
 </div>
 <div class="selector" role="group" aria-label="Choisir le plateau de départ">
@@ -47,21 +59,41 @@ const tables = [
  ['tower','Infinity Spire'], ['abyss','Abyssal Station'], ['gravity','Gravity Zero'],
  ['nexus','Chrono Nexus'], ['solar','Solar Temple']
 ];
-let position=0;
+const officialCount=tables.length,pick=document.getElementById('myPick');
+let position=0,renderer;
+const previews=new WeakMap();
+function preview(plan){
+ if(!renderer){
+  const frame=document.createElement('iframe');frame.hidden=true;frame.title='Aperçus des plateaux';
+  renderer=new Promise((resolve,reject)=>{
+   frame.onload=()=>resolve(frame.contentWindow.previewMachine);
+   frame.onerror=reject;
+  });
+  frame.src='./flipper/?vignettes=17';document.body.append(frame);
+ }
+ if(!previews.has(plan))previews.set(plan,renderer.then(draw=>draw(plan)));
+ return previews.get(plan);
+}
+pick.onchange=()=>{position=Number(pick.value);choose(0)};
 const select=document.querySelector('.selector');
 function choose(delta) {
  position=(position+delta+tables.length)%tables.length;
- const [key,name]=tables[position];
+ const [key,name,plan,best]=tables[position];
+ pick.value=String(plan?position:0);
+ document.getElementById('myBest').textContent=plan?'Record personnel · '+best.toLocaleString('fr-FR')+' pts':'';
  for(const [side,offset] of [['left',-1],['front',0],['right',1]]) {
   const idx=(position+offset+tables.length)%tables.length;
   const img=select.querySelector('.'+side);
-  img.src='./flipper/previews/'+tables[idx][0]+'.webp';
+  const [model,,machine]=tables[idx];
+  img.src='./flipper/previews/'+model+'.webp';
+  img.currentPlan=machine;
+  if(machine)preview(machine).then(src=>{if(img.currentPlan===machine)img.src=src}).catch(()=>{});
   if(delta && !matchMedia('(prefers-reduced-motion: reduce)').matches)
    img.animate?.([{opacity:0.72,translate:(delta*14)+'px 0'},{opacity:1,translate:'0 0'}],{duration:240,easing:'ease-out'});
  }
  document.getElementById('board').textContent=name;
  const link=document.getElementById('play');
- link.href='./flipper/?plateau='+key;
+ link.href=plan?'./flipper/?machine='+encodeURIComponent(plan.id):'./flipper/?plateau='+key;
  link.setAttribute('aria-label','Jouer à Rift Arcade sur '+name);
 }
 document.getElementById('prev').onclick=()=>choose(-1);
@@ -73,13 +105,26 @@ choose(0);
 function refreshMenu(){
  let saved=false;
  try{
-  const owner=JSON.parse(localStorage.getItem('rift-arcade-identity-v11'))?.active;
+  const data=JSON.parse(localStorage.getItem('rift-arcade-identity-v11')),owner=data?.active;
+  const profile=data?.profiles?.find(q=>q.id===owner);
+  const old=tables[position]?.[2]?.id;
+  tables.length=officialCount;
+  pick.replaceChildren(new Option('Choisir une de mes créations…','0'));
+  for(const plan of profile?.workshop||[]){
+   if(!plan||typeof plan.name!=='string'||!/^[\w-]{1,80}$/.test(plan.id))continue;
+   const model=tables.slice(0,officialCount).some(t=>t[0]===plan.model)?plan.model:'neon';
+   pick.add(new Option('P'+String(tables.length-officialCount+1).padStart(2,'0')+' · '+plan.name,String(tables.length)));
+   tables.push([model,plan.name,plan,Number(profile.records?.['perso:'+plan.id])||0]);
+  }
+  if(old)position=Math.max(0,tables.findIndex(t=>t[2]?.id===old));
+  document.getElementById('myMachines').hidden=tables.length===officialCount;
+  choose(0);
   saved=!!owner&&!!localStorage.getItem('rift-arcade-suspend-v1:'+owner);
  }catch{}
  document.getElementById('menu').textContent=saved?'Partie en pause':'Menu du jeu';
 }
 window.addEventListener('pageshow',refreshMenu);
-window.addEventListener('storage',refreshMenu);
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('rift-arcade-identity-')||e.key.startsWith('rift-arcade-suspend-'))refreshMenu()});
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Rift Arcade · V16.0
+# Rift Arcade · V17.0
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
 
@@ -7,6 +7,15 @@ Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spécia
 [Ouvrir le menu de Rift Arcade](https://ugadavid.github.io/gaming/flipper/) ou [choisir un plateau dans Gaming](https://ugadavid.github.io/gaming/). Le lien **Retour à Gaming** se trouve en haut du menu du jeu.
 
 La version en ligne et le fichier local ont des sauvegardes distinctes. Sur le site, rouvre le menu depuis le même profil de navigateur pour retrouver ta partie.
+
+## [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · Arcade personnelle
+
+1. Dans le **Workshop**, enregistre une création ou ouvre une machine déjà enregistrée. **Tester mon flipper** reste un essai libre. **Jouer en arcade** lance une partie avec classement.
+2. Sur l’accueil de Gaming, les créations du profil actif rejoignent le carrousel après les huit plateaux officiels. Le menu **Mes plateaux** donne un accès direct à chaque machine. Dans Rift Arcade, **Plateaux** affiche aussi les aperçus, les records et les boutons **Jouer**, **Scores** et **Modifier**.
+3. Le record personnel progresse pendant la partie. Pour inscrire un score au classement, termine la partie, saisis un pseudo et clique sur **Enregistrer**. Plusieurs joueurs peuvent ainsi se mesurer sur le même profil. Les parties personnelles peuvent être suspendues et reprises.
+4. Chaque machine possède son propre classement. La renommer ou modifier son tracé conserve son historique. Pour repartir à zéro sur une variante, exporte le plan en JSON puis importe-le comme nouvelle création. Les scores et les records restent sur le profil d’origine.
+
+Les parties personnelles comptent dans les statistiques du profil. Elles ne donnent ni XP, ni pièces, ni progression dans les défis officiels. Tu peux exporter ou effacer les scores nominatifs d’une machine depuis **Classements**. Le record reste conservé. Après suppression d’un plan, ses scores enregistrés restent consultables sous son ancien nom dans **Classements**.
 
 ## [Workshop 3.0](https://ugadavid.github.io/gaming/flipper/?atelier) · Personnaliser un plateau
 

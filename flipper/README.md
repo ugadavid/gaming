@@ -1,6 +1,10 @@
-# Rift Arcade · V22.0
+# Rift Arcade · V22.1
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
+
+## Les lumières de la V22.1
+
+Les huit plateaux officiels ont chacun leur dessin lumineux. Maintiens la touche de lancement, relâche-la et observe le trajet de la lumière. Une fois la séquence terminée, les motifs restent en place jusqu’à la prochaine action. Les missions, les combos et les boss changent le sens et le rythme des animations.
 
 ## Les passages secrets de la V22
 

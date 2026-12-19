@@ -112,6 +112,7 @@
  function showError(e){warning=e.message;paint()}
  function paint(){
   if(!dialog)return;
+  dispatchEvent(new Event('gaming:state'));
   const heading=el('Open'),user=session?.user;
   heading.textContent=user?'◈ '+user.handle+(blocked||failed||expired||conflict||warning?' · !':writing?' · ↑':cache.dirty?' · À synchroniser':cache.revision?' · ✓':''):'◈ Compte Gaming';
   heading.title=warning||'Compte et sauvegardes Gaming';
@@ -291,6 +292,15 @@
   </div>
   <div id="gaStatus" role="status"></div>
  </dialog>`;
- window.Gaming=Object.freeze({register,storage,request,open,sync,get user(){return session?.user}});
+ window.Gaming=Object.freeze({register,storage,request,open,sync,get user(){return session?.user},
+  get gameId(){return game},
+  get state(){
+   if(!session)return 'guest';
+   if(expired)return 'expired';
+   if(blocked||failed||warning||conflict)return 'attention';
+   if(writing)return 'busy';
+   if(cache?.dirty)return 'local';
+   return cache?.revision?'online':'empty';
+  }});
  document.addEventListener('DOMContentLoaded',init);
 })();

@@ -2,6 +2,12 @@
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
 
+## Jouer en ligne
+
+[Ouvrir le menu de Rift Arcade](https://ugadavid.github.io/gaming/flipper/) ou [choisir un plateau dans Gaming](https://ugadavid.github.io/gaming/). Le lien **Retour à Gaming** se trouve en haut du menu du jeu.
+
+La version en ligne et le fichier local ont des sauvegardes distinctes. Sur le site, rouvre le menu depuis le même profil de navigateur pour retrouver ta partie.
+
 ## Jouer hors ligne
 
 Télécharge [index.html](index.html) avec le bouton de téléchargement du fichier GitHub ou récupère le dépôt. Ouvre ensuite le fichier dans ton navigateur. Tout le jeu tient dans ce fichier, y compris les graphismes et le son.

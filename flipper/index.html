@@ -123,8 +123,11 @@ body[data-lighting=night] #cabinet .bezel,body[data-lighting=uv] #cabinet .bezel
 @media(max-width:480px){#keyDialog .keyActions{display:grid;grid-template-columns:auto auto 1fr}#keyDialog .keyActions button{padding:10px 6px;font-size:10px}#keyDialog p{margin-bottom:7px}#keyRows>div{padding:4px 0}}
 @media(max-width:850px){.pauseLabel{display:none}}
 </style>
-</head>
-<body><main class="arcade" id="arcade"><header class="arcadehead"><div class="arcadelogo"><div class="sigil"><span>ϟ</span></div> RIFT ARCADE</div><span class="eyebrow">COLLECTION / 08 · 8 UNIVERS</span></header><nav class="clubnav" aria-label="Navigation principale"><button class="mini" data-page="home">⌂ Accueil</button><button class="mini" data-page="tables">▦ Plateaux</button><button class="mini" data-page="modes">◈ Modes de jeu</button><button class="mini" data-page="campaign">✦ Campagne</button><button class="mini" data-page="skills">◇ Compétences</button><button class="mini" data-page="market">◈ Rift Market</button><button class="mini" id="guildNav" data-page="guild">✧ Guilde du Rift</button><button class="mini" data-page="scores">🏆 Classements</button><button class="mini" data-page="lighting">☾ After Dark</button><button class="mini" data-page="workshop">⚒ Workshop</button><button class="mini" data-keys>⌨ Touches</button><button class="mini" data-page="settings">◈ Ambiances & son</button><button class="mini collectionOpen">★ Collection</button><button class="mini" data-page="profile">◉ Profil joueur</button></nav><section id="clubWorkshop" class="clubpage" hidden>
+<style>
+#gamingHome{display:inline-flex;align-items:center;text-decoration:none;margin-bottom:16px;gap:8px;color:var(--cyan);font-weight:750;font-size:14px}
+#gamingHome:hover{text-decoration:underline}
+</style></head>
+<body><main class="arcade" id="arcade"><a id="gamingHome" href="../" hidden>← Retour à Gaming</a><header class="arcadehead"><div class="arcadelogo"><div class="sigil"><span>ϟ</span></div> RIFT ARCADE</div><span class="eyebrow">COLLECTION / 08 · 8 UNIVERS</span></header><nav class="clubnav" aria-label="Navigation principale"><button class="mini" data-page="home">⌂ Accueil</button><button class="mini" data-page="tables">▦ Plateaux</button><button class="mini" data-page="modes">◈ Modes de jeu</button><button class="mini" data-page="campaign">✦ Campagne</button><button class="mini" data-page="skills">◇ Compétences</button><button class="mini" data-page="market">◈ Rift Market</button><button class="mini" id="guildNav" data-page="guild">✧ Guilde du Rift</button><button class="mini" data-page="scores">🏆 Classements</button><button class="mini" data-page="lighting">☾ After Dark</button><button class="mini" data-page="workshop">⚒ Workshop</button><button class="mini" data-keys>⌨ Touches</button><button class="mini" data-page="settings">◈ Ambiances & son</button><button class="mini collectionOpen">★ Collection</button><button class="mini" data-page="profile">◉ Profil joueur</button></nav><section id="clubWorkshop" class="clubpage" hidden>
  <div class="wsHero"><div class="overline">// V14 · PINBALL WORKSHOP</div><h2>Construis ta <em>machine.</em></h2><p>Place les mécanismes, dessine les circuits, puis joue avec ta création. Tes plans restent dans ton profil et peuvent être partagés en JSON.</p><div class="wsBadges"><span>ATELIER LOCAL</span><span>600 × 900</span><span>PHYSIQUE RIFT ARCADE</span></div></div>
  <div class="wsTop"><label>Nom du plateau<input id="wsName" maxlength="42" value="Mon premier Rift"></label><label>Univers<select id="wsSkin"></select></label><label>Éclairage<select id="wsLight"></select></label></div>
  <div class="wsGrid">
@@ -1410,5 +1413,14 @@ let guildCalendarSignature=guildCalendar().map(x=>x.key).join('|');setInterval((
  document.querySelectorAll('.skinchoice').forEach(b=>b.addEventListener('click',()=>chooseSkin(b.dataset.choice)));
 $('styleBtn').addEventListener('click',()=>{styleResume=mode==='play';if(styleResume)pause();$('skinDialog').showModal()});$('closeStyle').addEventListener('click',()=>$('skinDialog').close());$('skinDialog').addEventListener('close',()=>{stopPreview();if(styleResume&&mode==='pause')pause();styleResume=false;$('styleBtn').blur()});
 document.querySelectorAll('.soundpreview').forEach(e=>e.addEventListener('click',previewSound));for(const k of ['music','fx'])document.querySelectorAll('.'+k+'Volume').forEach(e=>e.addEventListener('input',()=>{mix[k]=Number(e.value);updateMix()}));document.querySelectorAll('.motionToggle').forEach(e=>e.addEventListener('change',()=>{mix.motion=e.checked;balls.forEach(b=>b.trail=[]);updateMix();if(mode==='arcade')makePreviews()}));document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});syncStudio();syncSkin();makePreviews();balls=[newBall()];hud(true);requestAnimationFrame(frame);
+// Online collection links may select a table. Only allow official machine IDs.
+if(/^https?:$/.test(location.protocol)&&/\/flipper\/(index\.html)?$/.test(location.pathname)){
+ $('gamingHome').hidden=false;
+ const selected=new URLSearchParams(location.search).get('plateau');
+ if(Object.hasOwn(CLUB_TABLES,selected)){
+  history.replaceState(null,'',location.pathname);
+  openTable(selected);
+ }
+}
 })();
 </script></body></html>

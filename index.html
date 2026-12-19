@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090919">
+<title>Gaming — Salle d’arcade</title>
+<meta name="description" content="Joue dans ton navigateur. Découvre Rift Arcade et ses huit plateaux de flipper, en solo ou en duel local.">
+<link rel="stylesheet" href="./assets/gaming.css">
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><i aria-hidden="true"></i>GAMING</div>
+<a class="git" href="https://github.com/ugadavid/gaming" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗︎</span></a></div></header>
+<main class="wrap">
+<h1>Choisis ton jeu<span>.</span></h1>
+<section class="game" aria-labelledby="title">
+<div class="copy">
+<div class="meta">Flipper <b>✦</b> 1 à 2 joueurs</div>
+<h2 id="title">RIFT <em>ARCADE</em></h2>
+<p>Explore huit plateaux, pars en campagne ou crée ton propre flipper dans le Workshop.</p>
+<div class="actions">
+<a id="play" class="play" href="./flipper/?plateau=neon"><i aria-hidden="true"></i> Jouer</a>
+<a class="menu" id="menu" href="./flipper/">Menu du jeu</a>
+</div>
+</div>
+<div class="selector" role="group" aria-label="Choisir le plateau de départ">
+<div class="art" aria-hidden="true">
+<div class="stars"></div>
+<div class="boards">
+<img class="left" alt="" src="./flipper/previews/solar.webp">
+<img class="right" alt="" src="./flipper/previews/portal.webp">
+<img class="front" alt="" src="./flipper/previews/neon.webp">
+</div>
+</div>
+<div class="controls">
+<button id="prev" aria-label="Plateau précédent">‹</button>
+<span id="board" aria-live="polite" aria-atomic="true">Neon Rift</span>
+<button id="next" aria-label="Plateau suivant">›</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap">Les scores et les sauvegardes restent dans ce navigateur.</footer>
+<script>
+const tables = [
+ ['neon','Neon Rift'], ['portal','Portal Labyrinth'], ['park','Wonderland Park'],
+ ['tower','Infinity Spire'], ['abyss','Abyssal Station'], ['gravity','Gravity Zero'],
+ ['nexus','Chrono Nexus'], ['solar','Solar Temple']
+];
+let position=0;
+const select=document.querySelector('.selector');
+function choose(delta) {
+ position=(position+delta+tables.length)%tables.length;
+ const [key,name]=tables[position];
+ for(const [side,offset] of [['left',-1],['front',0],['right',1]]) {
+  const idx=(position+offset+tables.length)%tables.length;
+  const img=select.querySelector('.'+side);
+  img.src='./flipper/previews/'+tables[idx][0]+'.webp';
+  if(delta && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+   img.animate?.([{opacity:0.72,translate:(delta*14)+'px 0'},{opacity:1,translate:'0 0'}],{duration:240,easing:'ease-out'});
+ }
+ document.getElementById('board').textContent=name;
+ const link=document.getElementById('play');
+ link.href='./flipper/?plateau='+key;
+ link.setAttribute('aria-label','Jouer à Rift Arcade sur '+name);
+}
+document.getElementById('prev').onclick=()=>choose(-1);
+document.getElementById('next').onclick=()=>choose(1);
+select.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(e.key==='ArrowRight'?1:-1)}
+});
+choose(0);
+function refreshMenu(){
+ let saved=false;
+ try{
+  const owner=JSON.parse(localStorage.getItem('rift-arcade-identity-v11'))?.active;
+  saved=!!owner&&!!localStorage.getItem('rift-arcade-suspend-v1:'+owner);
+ }catch{}
+ document.getElementById('menu').textContent=saved?'Partie en pause':'Menu du jeu';
+}
+window.addEventListener('pageshow',refreshMenu);
+window.addEventListener('storage',refreshMenu);
+</script>
+</body>
+</html>

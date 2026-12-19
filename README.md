@@ -1,13 +1,19 @@
 # Gaming
 
-Une collection de mini-jeux. Chaque jeu a son propre dossier, son point d’entrée et ses instructions.
+[**Ouvrir la salle d’arcade**](https://ugadavid.github.io/gaming/)
 
-| Jeu | Genre | Version | Lancement |
+Une collection de mini-jeux à lancer dans son navigateur. Depuis l’accueil, choisis un plateau avec les flèches et clique sur **Jouer** pour commencer immédiatement. Le **Menu du jeu** donne accès aux profils, aux campagnes, aux sauvegardes et aux réglages.
+
+| Jeu | Genre | Version | Accès |
 | --- | --- | --- | --- |
-| [Rift Arcade](flipper/) | Flipper · 8 plateaux et un atelier de création | 14.1 | Ouvrir [flipper/index.html](flipper/index.html) dans un navigateur |
+| [Rift Arcade](flipper/) | Flipper · 8 plateaux · Solo et duel local | 14.1 | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) |
 
-Pour jouer hors ligne, télécharge le fichier HTML du jeu ou récupère le dépôt, puis ouvre le fichier sur ton ordinateur.
+Les données de jeu restent dans le navigateur. Les parties du site et celles du fichier HTML ouvert sur ton ordinateur sont indépendantes.
 
 ## Ajouter un jeu
 
-Crée un dossier à la racine avec un nom court, place ses fichiers et son README dans ce dossier, puis ajoute une ligne au sommaire. Pour les jeux web, utilise `index.html` comme point d’entrée afin que le chemin reste stable au fil des versions.
+1. Crée un dossier à la racine, avec son propre `index.html`, ses ressources et son README.
+2. Ajoute une section à la suite des autres jeux dans [index.html](index.html), avec un lien relatif vers le dossier du jeu. Prévois un retour vers `../` depuis son menu.
+3. Complète le sommaire ci-dessus et vérifie le lancement sous le chemin `/gaming/`.
+
+GitHub Pages publie la racine de `main`. Les polices Barlow et Barlow Condensed sont distribuées avec leurs licences dans [assets](assets/).

@@ -1,6 +1,12 @@
-# Rift Arcade · V23.0
+# Rift Arcade · V24.0
 
-Neuf plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
+Dix plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
+
+## Série II · Aetheris
+
+[**Décoller sur Aetheris**](https://ugadavid.github.io/gaming/flipper/?plateau=aetheris) · [Lire le guide des vents](../docs/aetheris.md)
+
+Explore un plateau géant à une bille avec cinq paires de flips. Dose ton tir au départ. En jeu, la touche de lancement commande une rafale vers une île. Réunis les sceaux de la Forge, de la Citadelle, de l’Observatoire et des Jardins.
 
 ## Série II · Blackwake
 
@@ -45,7 +51,7 @@ Depuis le site HTTPS, ouvre **Compte Gaming** sur l’accueil ou dans le flipper
 
 Avec un compte, clique sur le nom marqué ◈ pour découvrir les créations publiques et la présentation de l’auteur. Ajoute tes favoris avec ♡ ou note les créations des autres de 1 à 5. Tu peux retirer ta note. Les favoris sont privés. Seules la moyenne et la quantité de notes sont publiques.
 
-La galerie utilise le [service communautaire](../api/V19.md). Les neuf plateaux et le Workshop restent disponibles indépendamment de ce service.
+La galerie utilise le [service communautaire](../api/V19.md). Les dix plateaux et le Workshop restent disponibles indépendamment de ce service.
 
 - Dans **Plateaux**, choisis **Publier dans la galerie** sur ta machine. Vérifie le pseudo, la description et tes droits sur les images. Les autres joueurs pourront conserver et modifier une copie du plateau après validation.
 - Dans **Galerie**, recherche un titre ou un auteur. **Essayer** lance une partie libre. **＋ Ma salle** crée une copie locale indépendante avec son propre record. Les modifications de la copie ne remplacent jamais l’original.
@@ -55,7 +61,7 @@ La galerie utilise le [service communautaire](../api/V19.md). Les neuf plateaux 
 ## [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · Arcade personnelle
 
 1. Dans le **Workshop**, enregistre une création ou ouvre une machine déjà enregistrée. **Tester mon flipper** reste un essai libre. **Jouer en arcade** lance une partie avec classement.
-2. Sur l’accueil de Gaming, les créations du profil actif rejoignent le carrousel après les neuf plateaux officiels. Le menu **Mes plateaux** donne un accès direct à chaque machine. Dans Rift Arcade, **Plateaux** affiche aussi les aperçus, les records et les boutons **Jouer**, **Scores** et **Modifier**.
+2. Sur l’accueil de Gaming, les créations du profil actif rejoignent le carrousel après les dix plateaux officiels. Le menu **Mes plateaux** donne un accès direct à chaque machine. Dans Rift Arcade, **Plateaux** affiche aussi les aperçus, les records et les boutons **Jouer**, **Scores** et **Modifier**.
 3. Le record personnel progresse pendant la partie. Pour inscrire un score au classement, termine la partie, saisis un pseudo et clique sur **Enregistrer**. Plusieurs joueurs peuvent ainsi se mesurer sur le même profil. Les parties personnelles peuvent être suspendues et reprises.
 4. Chaque machine possède son propre classement. La renommer ou modifier son tracé conserve son historique. Pour repartir à zéro sur une variante, exporte le plan en JSON puis importe-le comme nouvelle création. Les scores et les records restent sur le profil d’origine.
 

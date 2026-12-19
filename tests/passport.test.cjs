@@ -13,9 +13,9 @@ function active(profile,results=[]){
   [special]:JSON.stringify(results)
  })};
 }
-test('Une première visite propose les neuf plateaux sans inventer de partie',async()=>{
+test('Une première visite propose les dix plateaux sans inventer de partie',async()=>{
  const book=await collect({gameId:'flipper',storage:storage({})});
- assert.equal(book.rows[0].boards.length,9);
+ assert.equal(book.rows[0].boards.length,10);
  assert.deepEqual([book.played,book.seconds,book.earned,book.stamps.length],[0,0,0,12]);
  assert.deepEqual(book.missing,[]);
 });
@@ -77,7 +77,15 @@ test('Blackwake garde son record sans remplacer un plateau de la série I',async
   records:{'blackwake-best':234567},stats:{byTable:{blackwake:2}},
   progress:{played:{neon:true,solar:true,abyss:true,nexus:true,park:true,tower:true,portal:true}}
  }));
- const last=book.rows[0].boards.at(-1);
+ const last=book.rows[0].boards[8];
  assert.deepEqual([last.name,last.url,last.best,last.runs],['Blackwake','flipper/?plateau=blackwake',234567,2]);
  assert.equal(book.rows[0].stamps.find(s=>s[1]==='Grand tour')[3],7);
+});
+test('Aetheris conserve un record distinct dans le Passport',async()=>{
+ const book=await collect(active({
+  records:{'blackwake-best':234567,'aetheris-best':987654},stats:{byTable:{aetheris:3}}
+ }));
+ const last=book.rows[0].boards[9];
+ assert.deepEqual([last.name,last.url,last.best,last.runs],['Aetheris','flipper/?plateau=aetheris',987654,3]);
+ assert.equal(book.rows[0].boards[8].best,234567);
 });

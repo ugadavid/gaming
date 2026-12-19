@@ -1,4 +1,4 @@
-"""Recette locale V23.0. Python avec Playwright et Chromium, sans réseau ni compte."""
+"""Recette locale V24.0. Python avec Playwright et Chromium, sans réseau ni compte."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -77,7 +77,7 @@ def check_bonus(name):
         run("Object.assign(mini.ball,{x:table==='solar'?540:60,y:355,vx:0,vy:0});physics(STEP)")
     assert run("!!mini.exiting")
     run("for(let i=0;i<150&&mini;i++)physics(STEP)")
-    assert run("!mini&&lives===3&&saveUntil-clock>=10&&balls[0].y<140")
+    assert run("!mini&&lives===3&&saveUntil>=clock+10&&balls[0].y<140")
     if name != "neon":
         assert run("wingLog.lit[0]&&!wingReady()")
         run("clock+=6;multi=true")
@@ -96,7 +96,7 @@ def check_bonus(name):
     """)
     assert run("!mini && !wingLog.lit.some(Boolean) && score===(table==='neon'?10000:15000)")
     run("beginMini(balls[0],table!=='neon');mini.ball.y=825;physics(STEP)")
-    assert run("!mini&&lives===3&&saveUntil-clock>=10")
+    assert run("!mini&&lives===3&&saveUntil>=clock+10")
     run("mode='play';beginMini(balls[0],table!=='neon')")
     assert "RETOUR" in page.inner_text("#launchBtn")
     page.click("#launchBtn")
@@ -230,6 +230,62 @@ def check_blackwake():
     print("Blackwake OK · tir, passages, abordage, sauvegarde, Kraken et mouvement réduit")
 
 
+def check_aetheris():
+    open_table("aetheris")
+    # Blackwake left a suspended game in this isolated browser fixture.
+    run("riftStore.removeItem(slotKey())")
+    run("airArt.decode().then(()=>true)")
+    # A physics step is 1/240 s. Check every position, including the exit
+    # from the three launch rails and the arrival at the opposite island.
+    assert run("""(()=>{
+      if(recordKey()!=='aetheris-best'||flippers.length!==10||!airArt.naturalWidth)return false;
+      function follow(){
+        for(let i=0;i<720;i++){
+          physics(STEP);
+          const b=balls[0],x=b.x-sky.x,y=b.y-sky.y;
+          if(!(x>=R&&x<W-R&&y>=R&&y<H-R)||balls.length!==1)throw Error('hors cadre');
+          if(!sky.ride)return;
+        }
+        throw Error('vol sans fin');
+      }
+      for(const [to,p] of [.1,.5,.95].entries()){
+        startGame();press('launch','test');power=p;release('launch','test');
+        if(sky.ride?.to!==to)return false;
+        follow();draw(1);
+        if(sky.y>100||Math.abs(sky.x-[0,1080,540][to])>198)return false;
+      }
+      const b=balls[0];
+      Object.assign(b,{x:300,y:819,vx:0,vy:-260});sky.x=0;sky.y=355;sky.jet=0;
+      physics(STEP);if(sky.ride?.to!==1)return false;
+      follow();if(sky.x<950)return false;
+      windJump();if(sky.ride)return false;
+      reactor(100);if(balls.length!==1||multi||saveUntil<=clock)return false;
+      for(let isle=0;isle<4;isle++)airStamp(bumpers.find(o=>o.isle===isle));
+      if(sky.tours!==1||sky.seals)return false;
+      press('left','test');press('launch','test');release('launch','test');release('left','test');
+      if(sky.ride?.to!==0)return false;
+      for(let i=0;i<137;i++)physics(STEP);
+      mode='pause';draw(2);saveAndQuit();return mode==='arcade';
+    })()""")
+    page.reload()
+    page.wait_for_function("!!window.lab")
+    assert run("""(()=>{
+      soundOn=false;restoreSlot();
+      if(mode!=='pause'||!inSky()||sky.tours!==1||sky.ride?.to!==0||
+        Math.abs(sky.ride.t-137*STEP)>1e-6)return false;
+      mode='play';const b=balls[0];
+      for(let i=0;i<720&&sky.ride;i++)physics(STEP);
+      if(sky.ride||b.x>350||sky.x>100)return false;
+      for(let i=0;i<12;i++)trackHit('bump');
+      draw(2);if(!bossStates[bossKey()].left)return false;
+      Object.assign(b,{x:840,y:1910,vx:0,vy:430});sky.x=540;sky.y=1200;saveUntil=0;
+      const before=lives;
+      for(let i=0;i<160&&!balls[0].held;i++)physics(STEP);
+      mode='pause';return lives===before-1&&balls[0].held&&sky.tours===1;
+    })()""")
+    print("Aetheris OK · trois tirs, suivi, traversée, rafale, sceaux, reprise en vol et perte de bille")
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     page = browser.new_page()
@@ -243,6 +299,7 @@ with sync_playwright() as pw:
         if board not in ("neon", "solar", "abyss"):
             assert run("!mini&&!wingSpec()")
     check_blackwake()
+    check_aetheris()
     assert not errors, errors
     browser.close()
-    print("V23.0 OK")
+    print("V24.0 OK")

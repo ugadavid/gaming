@@ -14,7 +14,8 @@
   ['abyss','Abyssal Station','abyssal-station-best'],['nexus','Chrono Nexus','chrono-nexus-best'],
   ['tower','Infinity Spire','infinity-spire-best'],['park','Wonderland Park','wonderland-park-best'],
   ['portal','Portal Labyrinth','portal-labyrinth-best'],['gravity','Gravity Zero','gravity-zero-best'],
-  ['blackwake','Blackwake','blackwake-best']
+  ['blackwake','Blackwake','blackwake-best'],
+  ['aetheris','Aetheris','aetheris-best']
  ];
  function rift(get){
   const identity=JSON.parse(get('rift-arcade-identity-v11')||'null');

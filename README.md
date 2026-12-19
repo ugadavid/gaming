@@ -6,7 +6,9 @@ Une collection de mini-jeux à lancer dans son navigateur. Depuis l’accueil, c
 
 | Jeu | Genre | Version | Accès |
 | --- | --- | --- | --- |
-| [Rift Arcade](flipper/) | Flipper · 9 plateaux officiels · Créations personnelles · Duel local | [23.0](docs/blackwake.md) | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
+| [Rift Arcade](flipper/) | Flipper · 10 plateaux officiels · Créations personnelles · Duel local | [24.0](docs/aetheris.md) | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
+
+[**Jouer à Aetheris**](https://ugadavid.github.io/gaming/flipper/?plateau=aetheris) · Deuxième escale de la série II. Traverse les îles suspendues, commande les rafales et réunis les quatre sceaux du plateau géant.
 
 [**Jouer à Blackwake**](https://ugadavid.github.io/gaming/flipper/?plateau=blackwake) · Première escale de la série II. Ouvre le coffre en traversant les deux crânes, repousse les pirates et affronte le Kraken.
 

@@ -1,4 +1,4 @@
-# Rift Arcade · V15.0
+# Rift Arcade · V16.0
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
 
@@ -8,7 +8,20 @@ Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spécia
 
 La version en ligne et le fichier local ont des sauvegardes distinctes. Sur le site, rouvre le menu depuis le même profil de navigateur pour retrouver ta partie.
 
-## [Workshop 2.0](https://ugadavid.github.io/gaming/flipper/?atelier) · Personnaliser un plateau
+## [Workshop 3.0](https://ugadavid.github.io/gaming/flipper/?atelier) · Personnaliser un plateau
+
+### Partir d’un plateau existant
+
+1. Clique sur **Partir d’un plateau** ou ouvre directement [la galerie des huit modèles](https://ugadavid.github.io/gaming/flipper/?atelier=modeles).
+2. Sélectionne une machine puis clique sur **Créer ma copie**. Donne-lui un nom. Enregistre ton brouillon avant de le remplacer pour conserver tes changements.
+3. Sélectionne un élément sur le plan ou dans la liste de l’inspecteur. Fais glisser son centre ou ses points numérotés. Tu peux aussi saisir les coordonnées exactes. **Déplacer** déplace le tracé entier.
+4. Utilise **Tester mon flipper** puis **Enregistrer** pour retrouver la copie dans **Mes machines**. Tu peux créer plusieurs variantes du même modèle. Les parties de test sont hors classement et ne rapportent aucune récompense.
+
+Le cadre et les deux flips du bas sont protégés. Dans **Infinity Spire**, tu modifies le premier étage. L’ascenseur et la génération des étages suivants sont conservés. Les manèges de **Wonderland Park** et les champs de **Gravity Zero** restent en place. Tu peux déplacer les entrées et sorties des portails d’origine sans les supprimer.
+
+**Nouveau** ouvre toujours un plateau vierge. Les plans créés avec les versions précédentes restent utilisables. Pour ouvrir une copie de modèle partagée en JSON, utilise la V16 ou une version ultérieure.
+
+### Personnaliser le décor
 
 1. Choisis **Décor du plateau → Personnaliser**. Importe une image ou choisis un fond parmi Horizon, Boréale et Éclipse.
 2. Les trois onglets **Motif** accueillent des images supplémentaires. Utilise un PNG ou un WebP transparent pour un écusson ou un logo.

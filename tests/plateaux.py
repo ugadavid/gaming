@@ -1,4 +1,4 @@
-"""Recette locale V22.1. Python avec Playwright et Chromium, sans réseau ni compte."""
+"""Recette locale V23.0. Python avec Playwright et Chromium, sans réseau ni compte."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -167,6 +167,69 @@ def check_lights(name):
     print(name, "éclairage OK")
 
 
+def check_blackwake():
+    open_table("blackwake")
+    run("Promise.all([wakeArt.decode(),wakeCast.decode()]).then(()=>true)")
+    assert run("""(()=>{
+      mode='play';mix.motion=true;
+      if(recordKey()!=='blackwake-best'||bossKey()!=='pirate'||!kickReady)return false;
+      press('launch','test');power=.8;release('launch','test');
+      let leftLane=false;
+      for(let j=0;j<480;j++){physics(STEP);if(balls[0].x<470){leftLane=true;break}}
+      draw(0);mode='pause';
+      return leftLane&&voyage.shot===0;
+    })()""")
+    # Two distinct upward entrances. Exits never count as a second entrance.
+    assert run("""(()=>{
+      startGame();const b=balls[0];b.held=false;
+      const shoot=(i,vy)=>{Object.assign(b,maws[i],{vx:0,vy});wakeContact(b)};
+      shoot(0,200);if(voyage.skulls||score)return false;
+      shoot(0,-200);if(voyage.skulls!==1||b.x!==maws[1].x||b.vy>=0)return false;
+      shoot(1,-200);if(voyage.chests!==0)return false;
+      clock+=1.6;kickReady=false;shoot(1,-200);draw(1);
+      if(voyage.skulls!==0||voyage.chests!==1||!kickReady)return false;
+      trackHit('bump');if(voyage.crew!==3)return false;
+      clock++;wakeTick(1);draw(2);
+      for(let i=0;i<2;i++){
+        const o=crewSpot(i);
+        Object.assign(b,{x:o.x,y:o.y+o.r,vx:0,vy:-220});wakeContact(b);
+      }
+      mode='pause';return !voyage.crew&&voyage.repelled===1&&score>9000;
+    })()""")
+    # Save in mid-encounter and reopen from persistent storage in a fresh document.
+    assert run("""(()=>{
+      mode='play';for(let i=bossStates.pirate.charge;i<11;i++)trackHit('lane');
+      trackHit('bump');const a=bossStates.pirate,t=clock,x=balls[0].x;
+      for(let i=0;i<120;i++)physics(STEP);
+      draw(0);mode='pause';
+      if(a.hp!==6||clock!==t||x!==balls[0].x||!voyage.breach)return false;
+      saveAndQuit();return mode==='arcade'&&!!riftStore.getItem(slotKey());
+    })()""")
+    page.reload()
+    page.wait_for_function("!!window.lab")
+    assert run("""(()=>{
+      soundOn=false;restoreSlot();
+      if(mode!=='pause'||!atSea()||!voyage.breach||voyage.chests!==1||voyage.repelled!==1)return false;
+      const a=bossStates.pirate,b=balls[0],x=bossPosition(a).x;
+      mode='play';while(voyage.breach>0)physics(STEP);
+      tickBoss(.32);draw(2);
+      if(bossPosition(a).x===x)return false;
+      for(let i=0;i<6;i++){
+        tickBoss(.31);const o=bossPosition(a);
+        Object.assign(b,{x:o.x,y:o.y+o.r,vx:0,vy:-280});collideBoss(b);
+      }
+      mode='pause';return a.wins===1&&!a.left&&progress.bosses.pirate===1;
+    })()""")
+    assert run("""(()=>{
+      startGame();mix.motion=false;balls[0].held=false;targets[0].on=true;
+      for(let i=0;i<3;i++)trackHit('lane');
+      wakeTick(8);if(targets[0].on||voyage.crew)return false;
+      for(let i=0;i<9;i++)trackHit('lane');
+      draw(0);mode='pause';return voyage.breach===0&&bossStates.pirate.left>0;
+    })()""")
+    print("Blackwake OK · tir, passages, abordage, sauvegarde, Kraken et mouvement réduit")
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     page = browser.new_page()
@@ -179,6 +242,7 @@ with sync_playwright() as pw:
         check_lights(board)
         if board not in ("neon", "solar", "abyss"):
             assert run("!mini&&!wingSpec()")
+    check_blackwake()
     assert not errors, errors
     browser.close()
-    print("V22.1 OK")
+    print("V23.0 OK")

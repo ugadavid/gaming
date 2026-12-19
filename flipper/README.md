@@ -1,10 +1,16 @@
-# Rift Arcade · V22.1
+# Rift Arcade · V23.0
 
-Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
+Neuf plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
+
+## Série II · Blackwake
+
+[**Embarquer sur Blackwake**](https://ugadavid.github.io/gaming/flipper/?plateau=blackwake) · [Lire le journal de bord](../docs/blackwake.md)
+
+Relâche le canon et vise chaque crâne en remontant. Défends les cibles PORT pendant l’abordage. À douze impacts, la partie se fige le temps que le Kraken fasse surface. Vise sa tête dès que la bille repart.
 
 ## Les lumières de la V22.1
 
-Les huit plateaux officiels ont chacun leur dessin lumineux. Maintiens la touche de lancement, relâche-la et observe le trajet de la lumière. Une fois la séquence terminée, les motifs restent en place jusqu’à la prochaine action. Les missions, les combos et les boss changent le sens et le rythme des animations.
+Les huit plateaux de la série I ont chacun leur dessin lumineux. Maintiens la touche de lancement, relâche-la et observe le trajet de la lumière. Une fois la séquence terminée, les motifs restent en place jusqu’à la prochaine action. Les missions, les combos et les boss changent le sens et le rythme des animations.
 
 ## Les passages secrets de la V22
 
@@ -39,7 +45,7 @@ Depuis le site HTTPS, ouvre **Compte Gaming** sur l’accueil ou dans le flipper
 
 Avec un compte, clique sur le nom marqué ◈ pour découvrir les créations publiques et la présentation de l’auteur. Ajoute tes favoris avec ♡ ou note les créations des autres de 1 à 5. Tu peux retirer ta note. Les favoris sont privés. Seules la moyenne et la quantité de notes sont publiques.
 
-La galerie utilise le [service communautaire](../api/V19.md). Les huit plateaux et le Workshop restent disponibles indépendamment de ce service.
+La galerie utilise le [service communautaire](../api/V19.md). Les neuf plateaux et le Workshop restent disponibles indépendamment de ce service.
 
 - Dans **Plateaux**, choisis **Publier dans la galerie** sur ta machine. Vérifie le pseudo, la description et tes droits sur les images. Les autres joueurs pourront conserver et modifier une copie du plateau après validation.
 - Dans **Galerie**, recherche un titre ou un auteur. **Essayer** lance une partie libre. **＋ Ma salle** crée une copie locale indépendante avec son propre record. Les modifications de la copie ne remplacent jamais l’original.
@@ -49,7 +55,7 @@ La galerie utilise le [service communautaire](../api/V19.md). Les huit plateaux 
 ## [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · Arcade personnelle
 
 1. Dans le **Workshop**, enregistre une création ou ouvre une machine déjà enregistrée. **Tester mon flipper** reste un essai libre. **Jouer en arcade** lance une partie avec classement.
-2. Sur l’accueil de Gaming, les créations du profil actif rejoignent le carrousel après les huit plateaux officiels. Le menu **Mes plateaux** donne un accès direct à chaque machine. Dans Rift Arcade, **Plateaux** affiche aussi les aperçus, les records et les boutons **Jouer**, **Scores** et **Modifier**.
+2. Sur l’accueil de Gaming, les créations du profil actif rejoignent le carrousel après les neuf plateaux officiels. Le menu **Mes plateaux** donne un accès direct à chaque machine. Dans Rift Arcade, **Plateaux** affiche aussi les aperçus, les records et les boutons **Jouer**, **Scores** et **Modifier**.
 3. Le record personnel progresse pendant la partie. Pour inscrire un score au classement, termine la partie, saisis un pseudo et clique sur **Enregistrer**. Plusieurs joueurs peuvent ainsi se mesurer sur le même profil. Les parties personnelles peuvent être suspendues et reprises.
 4. Chaque machine possède son propre classement. La renommer ou modifier son tracé conserve son historique. Pour repartir à zéro sur une variante, exporte le plan en JSON puis importe-le comme nouvelle création. Les scores et les records restent sur le profil d’origine.
 

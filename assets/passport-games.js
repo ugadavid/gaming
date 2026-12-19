@@ -13,7 +13,8 @@
   ['neon','Neon Rift','neon-rift-best'],['solar','Solar Temple','solar-temple-best'],
   ['abyss','Abyssal Station','abyssal-station-best'],['nexus','Chrono Nexus','chrono-nexus-best'],
   ['tower','Infinity Spire','infinity-spire-best'],['park','Wonderland Park','wonderland-park-best'],
-  ['portal','Portal Labyrinth','portal-labyrinth-best'],['gravity','Gravity Zero','gravity-zero-best']
+  ['portal','Portal Labyrinth','portal-labyrinth-best'],['gravity','Gravity Zero','gravity-zero-best'],
+  ['blackwake','Blackwake','blackwake-best']
  ];
  function rift(get){
   const identity=JSON.parse(get('rift-arcade-identity-v11')||'null');
@@ -57,7 +58,7 @@
    detail:'Les parties et durées comptent les manches d’arcade terminées sur les plateaux officiels et personnels. Campagne et modes spéciaux ont leur propre suivi.',
    stamps:[
     ['orbit','Premier départ','Découvrir un plateau officiel',explored,1],
-    ['planet','Grand tour','Explorer les huit plateaux',explored,8],
+    ['planet','Grand tour','Explorer les huit plateaux de la série I',boards.slice(0,8).filter(b=>b.visited).length,8],
     ['star','Millionnaire','Atteindre un million sur un plateau',best,1000000],
     ['bolt','Haute tension','Atteindre 10 millions sur un plateau',best,10000000],
     ['crown','Chasse royale','Vaincre dix boss',bossWins,10],

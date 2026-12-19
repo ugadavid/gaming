@@ -1,4 +1,4 @@
-"""Recette locale V22. Python avec Playwright et Chromium, sans réseau ni compte."""
+"""Recette locale V22.1. Python avec Playwright et Chromium, sans réseau ni compte."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -105,6 +105,68 @@ def check_bonus(name):
     print(name, "OK")
 
 
+def check_lights(name):
+    open_table(name)
+    # Render only the inlays so a particle or the moving ball cannot mask a
+    # failed assertion. Only use the test document, never a published build.
+    run("""
+    mix.motion=true;
+    window.inserts=()=>{
+      ctx.clearRect(0,0,W,H);
+      deckLights(table==='tower'?towerFloor(1):null);
+      return canvas.toDataURL();
+    };
+    window.probe=()=>{
+      const p=lightProgram();
+      return Array.from({length:51},(_,i)=>[p.intensity(i/50,0),p.intensity(i/50,1)]).flat();
+    };
+    """)
+    assert run("""(()=>{
+      clock=2;const idle=inserts();clock+=3;
+      if(inserts()!==idle||probe().some(Boolean))return false;
+      mode='play';press('launch','test');release('launch','test');mode='pause';
+      clock+=.17;const a=inserts();clock+=.21;
+      if(a===idle||a===inserts())return false;
+      clock+=2;return inserts()===idle;
+    })()"""), name
+    # All three campaign missions, including their machine-specific objectives.
+    assert run("""(()=>{
+      const chapter=CAMPAIGN.find(c=>c.table===table);
+      const patterns=chapter.missions.map(m=>{
+        campaignRun={m,counts:{}};lightCues.length=0;
+        addScore(300,120,360,C.gold,true,'bump');clock+=.19;
+        const result=probe();draw(2);combo=1;streak=0;return JSON.stringify(result);
+      });
+      campaignRun=null;
+      return new Set(patterns).size===3;
+    })()"""), name
+    assert run("""(()=>{
+      lightCues.length=0;clock+=4;
+      for(let i=0;i<3;i++)addScore(300,100,380,C.gold,true,'bump');
+      clock+=.55;
+      if(combo!==2||!probe().some(Boolean))return false;
+      clock+=2;if(probe().some(Boolean))return false;
+      mode='play';for(let i=0;i<12;i++)trackHit('bump');mode='pause';
+      clock+=.22;const battle=inserts();draw(3);
+      if(!bossStates[skin].left||lightProgram().tint!=='#ff3e47')return false;
+      clock+=2;if(battle===inserts()||Math.max(...probe())>.4)return false;
+      const boss=bossStates[skin];
+      while(boss.hp>0){
+        const {x,y,r}=bossPosition(boss),hp=boss.hp;
+        boss.flash=0;collideBoss({x,y:y+r+R-1,vx:0,vy:-180});
+        if(boss.hp===hp)return false;
+      }
+      clock+=.3;
+      if(lightProgram().tint!=='#ffbf37'||!probe().some(Boolean))return false;
+      clock+=3;if(lightProgram().tint||probe().some(Boolean))return false;
+      mix.motion=false;cueLight('launch');clock+=.21;
+      if(probe().some(Boolean))return false;
+      for(const scene of Object.keys(LIGHT_SCENES)){lightPrefs.scene=scene;draw(3)}
+      return true;
+    })()"""), name
+    print(name, "éclairage OK")
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     page = browser.new_page()
@@ -113,10 +175,10 @@ with sync_playwright() as pw:
     page.route("**/*", local)
     for board in ["neon", "solar", "abyss"]:
         check_bonus(board)
-    for board in ["nexus", "park", "portal", "tower", "gravity"]:
-        open_table(board)
-        run("draw(2);lightPrefs.scene='uv';draw(3)")
-        assert run("!mini&&!wingSpec()")
+    for board in ["neon", "solar", "abyss", "nexus", "park", "portal", "tower", "gravity"]:
+        check_lights(board)
+        if board not in ("neon", "solar", "abyss"):
+            assert run("!mini&&!wingSpec()")
     assert not errors, errors
     browser.close()
-    print("V22 OK")
+    print("V22.1 OK")

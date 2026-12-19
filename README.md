@@ -6,7 +6,7 @@ Une collection de mini-jeux à lancer dans son navigateur. Depuis l’accueil, c
 
 | Jeu | Genre | Version | Accès |
 | --- | --- | --- | --- |
-| [Rift Arcade](flipper/) | Flipper · 8 plateaux officiels · Créations personnelles · Duel local | [22.0](docs/plateaux-v22.md) | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
+| [Rift Arcade](flipper/) | Flipper · 8 plateaux officiels · Créations personnelles · Duel local | [22.1](docs/plateaux-v22.md) | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Mes plateaux](https://ugadavid.github.io/gaming/flipper/?plateaux) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
 
 Le jeu reste accessible en invité. **Compte Gaming** permet de retrouver sa salle sur un autre ordinateur. Le compte est commun aux jeux, chaque jeu dispose de sa propre sauvegarde. La galerie et les classements publics restent sur publication volontaire. Voir le [guide de mise en service PHP/MySQL](api/V21.md). Les parties du site et celles du fichier HTML ouvert sur ton ordinateur sont indépendantes.
 

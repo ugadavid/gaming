@@ -1,4 +1,4 @@
-# Rift Arcade · V14.1
+# Rift Arcade · V15.0
 
 Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spéciaux et un atelier pour créer ses propres machines.
 
@@ -7,6 +7,16 @@ Huit plateaux de flipper, une campagne, des défis quotidiens, des modes spécia
 [Ouvrir le menu de Rift Arcade](https://ugadavid.github.io/gaming/flipper/) ou [choisir un plateau dans Gaming](https://ugadavid.github.io/gaming/). Le lien **Retour à Gaming** se trouve en haut du menu du jeu.
 
 La version en ligne et le fichier local ont des sauvegardes distinctes. Sur le site, rouvre le menu depuis le même profil de navigateur pour retrouver ta partie.
+
+## [Workshop 2.0](https://ugadavid.github.io/gaming/flipper/?atelier) · Personnaliser un plateau
+
+1. Choisis **Décor du plateau → Personnaliser**. Importe une image ou choisis un fond parmi Horizon, Boréale et Éclipse.
+2. Les trois onglets **Motif** accueillent des images supplémentaires. Utilise un PNG ou un WebP transparent pour un écusson ou un logo.
+3. Déplace chaque image à la souris ou au doigt. Ajuste son échelle, sa rotation, son opacité et son filtre. Le fond peut remplir le plateau ou apparaître en entier. Les images restent sous les éléments physiques.
+4. Clique sur **Appliquer au plan**, puis sur **Tester mon flipper** pour vérifier le rendu avec les éclairages du jeu. Reviens à l’atelier et clique sur **Enregistrer** pour conserver ta création.
+5. **Exporter JSON** inclut les images optimisées dans le plan. Les fichiers sources restent sur ton appareil. Partage uniquement les images que tu souhaites transmettre. L’import crée une nouvelle machine.
+
+Formats acceptés : JPG, PNG et WebP, jusqu’à 12 Mo et 50 mégapixels par image. La conversion locale réduit le poids et la résolution. Un plan illustré peut occuper nettement plus de place qu’un plan ordinaire. Si le navigateur manque de stockage, exporte le plan en JSON avant de quitter. Les anciens plans sans décor restent utilisables.
 
 ## Jouer hors ligne
 
@@ -39,6 +49,6 @@ Ouvre **Touches** depuis l’accueil ou **Configurer les touches** pendant la pa
 
 Les raccourcis suivent les positions physiques du clavier. Échap reste toujours disponible. Les deux touches Maj sont indépendantes.
 
-## Vérification rapide de la V14.1
+## Vérification rapide de la sauvegarde
 
 Sur Solar Temple, essaie **Maj gauche** et **Maj droite**, lance la bille, puis sauvegarde en cours de jeu. Rouvre le fichier, vérifie le score et les billes avant de reprendre. Une fois la partie relancée, l’ancienne sauvegarde ne doit plus être disponible.

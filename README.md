@@ -6,7 +6,7 @@ Une collection de mini-jeux à lancer dans son navigateur. Depuis l’accueil, c
 
 | Jeu | Genre | Version | Accès |
 | --- | --- | --- | --- |
-| [Rift Arcade](flipper/) | Flipper · 8 plateaux · Solo et duel local | 14.1 | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) |
+| [Rift Arcade](flipper/) | Flipper · 8 plateaux · Solo et duel local | 15.0 | [Jouer en ligne](https://ugadavid.github.io/gaming/flipper/) · [Workshop](https://ugadavid.github.io/gaming/flipper/?atelier) |
 
 Les données de jeu restent dans le navigateur. Les parties du site et celles du fichier HTML ouvert sur ton ordinateur sont indépendantes.
 

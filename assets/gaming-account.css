@@ -1,0 +1,38 @@
+#gaOpen,#gaDialog button,#gaDialog input{font:700 15px/1.3 Barlow,system-ui,sans-serif;letter-spacing:normal;text-transform:none;min-height:40px;padding:10px 14px;border:1px solid #515679;border-radius:10px;color:#f6f7ff;background:#202440;cursor:pointer;box-shadow:none}
+#gaOpen{display:inline-block;color:#88fff0;background:#112431;border-color:#296366;max-width:100%;overflow-wrap:anywhere}
+header .wrap #gaOpen{margin-left:auto;margin-right:28px}
+#gaOpen[hidden],#gaDialog [hidden]{display:none!important}
+.gaBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.gaBar #gamingHome{margin:0}
+#gaDialog{box-sizing:border-box;position:fixed;inset:0;width:min(462px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(18px,4vw,30px);color:#f7f7ff;background:radial-gradient(ellipse at 10% 0%,#252351,transparent 52%),#101125;border:1px solid #5b5987;border-radius:22px;box-shadow:0 24px 80px #040418bf;font:500 16px/1.4 Barlow,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;color-scheme:dark}
+#gaDialog::backdrop{background:#020315c9;backdrop-filter:blur(7px)}
+#gaDialog *{box-sizing:border-box}
+#gaDialog h2{color:white;letter-spacing:-.03em;font:800 30px/1.1 Barlow,system-ui,sans-serif;margin:9px 0 16px}
+#gaDialog .gaKicker{font-size:12px;letter-spacing:.16em;color:#82f6e2;font-weight:800;padding-right:30px}
+#gaDialog p{font-size:15px;color:#c5c6e0;line-height:1.45;margin:0}
+#gaBody,#gaDialog section,#gaDialog form,#gaDialog .gaBox,#gaCompare{display:grid;gap:15px}
+#gaBody[inert]{opacity:.6}
+#gaDialog #gaClose{position:absolute;top:14px;right:14px;background:transparent;border:none}
+#gaDialog label{display:grid;gap:6px;color:#ededff;font-weight:700}
+#gaDialog input:not([type=checkbox],[type=radio]){width:100%;background:#090c1e;cursor:text;min-height:46px;font-weight:500}
+#gaDialog input::placeholder{color:#a7aac4}
+#gaDialog :focus-visible,#gaOpen:focus-visible{outline:2px solid #7afde9;outline-offset:3px}
+#gaDialog .gaPrimary{background:#7afde9;color:#081827;border:none;min-height:46px;font-weight:800}
+#gaDialog button:hover,#gaDialog summary:hover,#gaOpen:hover{filter:brightness(1.2);border-color:#7afde9}
+#gaDialog button:disabled{opacity:.55}
+#gaDialog #gaLogout{width:100%;background:none}
+#gaDialog #gaDelete button{color:#ffacbd}
+#gaDialog summary,#gaDialog a{cursor:pointer;color:#a8defa}
+#gaDialog code{display:block;font-size:13px;margin:12px 0}
+#gaDialog details p{margin-bottom:10px}
+#gaDialog .gaTabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#090c1e}
+#gaDialog .gaTabs label{position:relative;text-align:center;padding:9px 0;border-radius:9px;cursor:pointer;color:#b5b7d0}
+#gaDialog .gaTabs label:has(:checked){background:#393861;color:white}
+#gaDialog .gaTabs label:has(:focus-visible){outline:2px solid #7afde9}
+#gaDialog input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;margin:0}
+#gaDialog input[type=checkbox]{accent-color:#7afde9;margin:1px 0 0;width:18px;height:18px;min-height:0}
+#gaDialog .gaImport{display:flex;align-items:flex-start;gap:10px;font-size:14px}
+#gaDialog .gaBox,#gaDialog .gaImport{border:1px solid #3c4564;border-radius:13px;background:#10172d;padding:14px}
+#gaDialog #gaStatus:not(:empty){margin-top:14px;color:#ffda8b;font-size:15px}
+#gaDialog #gaRevision{color:#85f3df}
+@media(max-width:620px){header .wrap #gaOpen{margin:0;max-width:50%;font-size:13px;padding:7px}header .wrap:has(#gaOpen:not([hidden])) .git{display:none}header .wrap .brand{gap:7px;font-size:25px}.gaBar{gap:6px}}

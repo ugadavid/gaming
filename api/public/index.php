@@ -51,6 +51,10 @@ try {
     $path=getenv('GAMING_CONFIG')?:$base.'/config.php';
     if (!is_file($path)) fail(503,'Service non configuré.');
     $cfg=require $path;
+    require $base.'/accounts.php';
+    require $base.'/community.php';
+    $cfg['hourly']+=['register'=>6,'login'=>30,'logout'=>100,'save'=>360,'profile'=>20,'vote'=>180,
+                      'decide'=>240,'scoreVisibility'=>120,'withdraw'=>30,'deleteAccount'=>6];
     $origin=$_SERVER['HTTP_ORIGIN']??'';
     $method=$_SERVER['REQUEST_METHOD'];
     if ($origin!=='') {
@@ -59,7 +63,7 @@ try {
     }
     if ($method==='OPTIONS') {
         header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-        header('Access-Control-Allow-Headers: Content-Type');
+        header('Access-Control-Allow-Headers: Content-Type, X-Gaming-Session');
         header('Access-Control-Max-Age: 600');
         http_response_code(204);exit;
     }
@@ -73,19 +77,13 @@ try {
     ]);
     $db->exec("SET time_zone='+00:00'");
     $action=$_GET['action']??'health';
+    if (!is_string($action)) fail(400,'Action invalide.');
     if ($method==='GET') {
+        accountAction($action,null);
+        communityAction($action,null);
         if ($action==='health') {
-            foreach (['rift_boards','rift_scores','rift_limits'] as $name) sql("SELECT 1 FROM $name LIMIT 0");
-            respond(['api'=>1,'writable'=>(bool)$cfg['writable'],'moderated'=>(bool)$cfg['moderate']]);
-        }
-        if ($action==='boards') {
-            $page=filter_var($_GET['page']??0,FILTER_VALIDATE_INT);
-            check($page!==false&&$page>=0&&$page<=10000);
-            $q=label($_GET['q']??'',60,true);
-            $args=$q===''?[]:[$q,$q];
-            $where=$q===''?'':' AND (LOCATE(?,title)>0 OR LOCATE(?,author)>0)';
-            $rows=sql("SELECT id,title,author,description,created FROM rift_boards WHERE state='public' $where ORDER BY seq DESC LIMIT 7 OFFSET ".($page*6),$args)->fetchAll();
-            respond(['items'=>array_slice($rows,0,6),'more'=>count($rows)>6,'moderated'=>(bool)$cfg['moderate'],'writable'=>(bool)$cfg['writable']]);
+            foreach (['rift_boards','rift_scores','rift_limits','gaming_users','gaming_sessions','gaming_saves','rift_authors','rift_votes','rift_hidden_scores'] as $name) sql("SELECT 1 FROM $name LIMIT 0");
+            respond(['api'=>1,'gaming'=>19,'writable'=>(bool)$cfg['writable'],'moderated'=>(bool)$cfg['moderate']]);
         }
         if ($action==='board') {
             $row=sql("SELECT id,title,author,description,plan FROM rift_boards WHERE id=? AND state='public'",[id32($_GET['id']??null)])->fetch();
@@ -95,16 +93,23 @@ try {
         }
         if ($action==='scores') {
             $board=boardRef($_GET['id']??null);
-            $rows=sql('SELECT player,points,created FROM rift_scores WHERE board=? ORDER BY points DESC,seq ASC LIMIT 50',[$board])->fetchAll();
+            $admin=viewer(true)['admin']??false;
+            $hidden=!empty($_GET['hidden']);
+            if ($hidden&&!$admin) fail(403,'Réservé aux modérateurs.');
+            $extra=$admin?',s.submission':'';
+            $test=$hidden?'IS NOT NULL':'IS NULL';
+            $rows=sql("SELECT s.player,s.points,s.created $extra FROM rift_scores s
+                       LEFT JOIN rift_hidden_scores h ON h.submission=s.submission WHERE s.board=? AND h.submission $test
+                       ORDER BY s.points DESC,s.seq ASC LIMIT 50",[$board])->fetchAll();
             respond(['items'=>$rows]);
         }
         fail(404,'Ressource inconnue.');
     }
     if ($origin==='') fail(403,'Origine requise.');
-    if (!$cfg['writable']) fail(503,'Publications en pause.');
-    if (!in_array($action,['publish','remove','score'],true)) fail(404,'Action inconnue.');
+    if (!$cfg['writable'] && !in_array($action,['logout','login'],true)) fail(503,'Publications en pause.');
+    if (!in_array($action,['publish','remove','score','login','register','profile','logout','save','deleteAccount','withdraw','vote','decide','scoreVisibility'],true)) fail(404,'Action inconnue.');
     if (strtolower(trim(explode(';',$_SERVER['CONTENT_TYPE']??'')[0]))!=='application/json') fail(415,'JSON requis.');
-    $max=$action==='publish'?520000:1024;
+    $max=match($action){'publish'=>520000,'save'=>8200000,default=>1024};
     if ((int)($_SERVER['CONTENT_LENGTH']??0)>$max) fail(413,'Envoi trop volumineux.');
     throttle($action);
     $body=file_get_contents('php://input',false,null,0,$max+1);
@@ -112,6 +117,8 @@ try {
     try {$in=json_decode($body,true,25,JSON_THROW_ON_ERROR);}
     catch (JsonException $e) {fail(400,'JSON illisible.');}
     check(is_array($in));
+    accountAction($action,$in);
+    communityAction($action,$in);
     if ($action==='score') {
         $request=id32($in['submission']??null);
         $player=label($in['player']??null,24);
@@ -123,7 +130,7 @@ try {
         $old=sql('SELECT player,points,board FROM rift_scores WHERE submission=?',[$request])->fetch();
         if ($old['board']!==$board||$old['player']!==$player||(int)$old['points']!==$points) fail(409,'Envoi déjà utilisé.');
         $db->commit();
-        respond(['rank'=>1+(int)sql('SELECT COUNT(*) FROM rift_scores WHERE board=? AND points>?',[$board,$points])->fetchColumn()]);
+        respond(['rank'=>1+(int)sql('SELECT COUNT(*) FROM rift_scores s LEFT JOIN rift_hidden_scores h ON h.submission=s.submission WHERE board=? AND points>? AND h.submission IS NULL',[$board,$points])->fetchColumn()]);
     }
     // A random 256-bit capability stays in the publisher's browser. Only its derived ID is public.
     $secret=$in['secret']??null;
@@ -136,14 +143,21 @@ try {
         $db->commit();
         respond(['removed'=>true]);
     }
-    $author=label($in['author']??null,24);
+    $me=viewer(true);
+    $author=$me['handle']??label($in['author']??null,24);
     $description=label($in['description']??'',180,true);
     $plan=cleanPlan($in['plan']??null,$models);
     $encoded=json_encode($plan,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
     $state=$cfg['moderate']?'pending':'public';
-    sql('INSERT INTO rift_boards(id,author,title,description,plan,state) VALUES(?,?,?,?,?,?) ON DUPLICATE KEY UPDATE seq=seq',[$id,$author,$plan['name'],$description,$encoded,$state]);
+    $db->beginTransaction();
+    $insert=sql('INSERT INTO rift_boards(id,author,title,description,plan,state) VALUES(?,?,?,?,?,?) ON DUPLICATE KEY UPDATE seq=seq',[$id,$author,$plan['name'],$description,$encoded,$state]);
     $saved=sql('SELECT author,description,plan,state FROM rift_boards WHERE id=?',[$id])->fetch();
     if (!$saved||$saved['author']!==$author||$saved['description']!==$description||$saved['plan']!==$encoded) fail(409,'Cette publication existe déjà.');
+    if ($me) {
+        if ($insert->rowCount()) sql('INSERT INTO rift_authors(board,account) VALUES(?,?)',[$id,$me['id']]);
+        elseif (sql('SELECT account FROM rift_authors WHERE board=?',[$id])->fetchColumn()!==$me['id']) fail(409,'Publication déjà enregistrée.');
+    }
+    $db->commit();
     respond(['id'=>$id,'state'=>$saved['state']],201);
 } catch(Throwable $e) {
     if (isset($db)&&$db->inTransaction()) $db->rollBack();

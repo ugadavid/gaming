@@ -1,0 +1,51 @@
+-- MySQL 8. Appliquer après schema.sql, également sur une base V18 existante.
+CREATE TABLE IF NOT EXISTS gaming_users (
+ id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+ handle VARCHAR(24) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ bio VARCHAR(160) NOT NULL DEFAULT '',
+ created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS gaming_sessions (
+ digest CHAR(64) CHARACTER SET ascii PRIMARY KEY,
+ account CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ expires TIMESTAMP NOT NULL,
+ KEY session_expiry (expires),
+ FOREIGN KEY (account) REFERENCES gaming_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS gaming_saves (
+ account CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ game VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ revision INT UNSIGNED NOT NULL,
+ payload MEDIUMTEXT NOT NULL,
+ updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ PRIMARY KEY (account,game),
+ FOREIGN KEY (account) REFERENCES gaming_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rift_authors (
+ board CHAR(32) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+ account CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ FOREIGN KEY (board) REFERENCES rift_boards(id) ON DELETE CASCADE,
+ FOREIGN KEY (account) REFERENCES gaming_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS rift_votes (
+ board CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ account CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ favorite BOOLEAN NOT NULL DEFAULT FALSE,
+ rating TINYINT UNSIGNED NULL,
+ CHECK (rating BETWEEN 1 AND 5),
+ PRIMARY KEY (board,account),
+ KEY favorites (account,favorite),
+ FOREIGN KEY (board) REFERENCES rift_boards(id) ON DELETE CASCADE,
+ FOREIGN KEY (account) REFERENCES gaming_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS rift_hidden_scores (
+ submission CHAR(32) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+ hidden_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (submission) REFERENCES rift_scores(submission) ON DELETE CASCADE
+) ENGINE=InnoDB;

@@ -1,3 +1,7 @@
+# API Gaming
+
+**Pour la V19, suivre le [guide des comptes Gaming et de mise à jour OVH](V19.md).** Il décrit la migration additive depuis la V18, les fichiers privés et les tests. Les instructions ci-dessous documentent la livraison V18 historique et son contrat invité.
+
 # Rift Arcade V18 · Mise en service de la galerie
 
 Le sous-domaine `gaming.skys.fr` et la base dédiée existent déjà. L’API utilise PHP 8.2 ou ultérieur avec PDO MySQL, mbstring et GD (PNG, JPEG et WebP), et MySQL 8. Le jeu reste servi par GitHub Pages. Aucun compte de joueur n’est nécessaire.

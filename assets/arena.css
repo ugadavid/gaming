@@ -1,0 +1,125 @@
+#arenaOpen,#arDialog button,#arDialog input,#arDialog select,#arEnd{
+ font:700 15px/1.26 PassBody,system-ui,sans-serif;letter-spacing:normal;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 14px;border:1px solid #494566;border-radius:10px;background:#1a1b37;color:#f6f5ff;box-shadow:none;text-transform:none;cursor:pointer;transition:background .15s,border-color .15s}
+#arenaOpen[hidden],#arDialog [hidden],#arEnd[hidden]{display:none!important}
+#arenaOpen,#arEnd{color:#ffe7a4;background:linear-gradient(125deg,#53273f,#301830);border-color:#ad6649}
+#arenaOpen{margin-left:auto;margin-right:10px}
+#arenaOpen:not([hidden])+#gpOpen{margin-left:0}
+.gaBar #arenaOpen{margin-right:0}
+#arenaOpen svg,#arDialog svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+#arenaOpen i,#arDialog .arDot{font:700 13px PassBody,sans-serif;border-radius:20px;background:#fa4880;color:#fff;padding:1px 6px}
+#arenaOpen i:empty,#arDialog .arDot:empty{display:none}
+#arEnd{display:flex;width:100%;margin:8px auto}
+#arTarget{font-size:14px;color:#ffdd85;text-align:center;padding:6px 0;font-weight:700}
+#arDialog{position:fixed;inset:0;margin:auto;max-height:94dvh;width:min(970px,96vw);max-width:96vw;padding:0;color-scheme:dark;overflow:auto;overscroll-behavior:contain;color:#f8f6ff;background:#0d0e22;border:1px solid #565379;border-radius:23px;font:500 16px/1.38 PassBody,system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow-wrap:anywhere;box-shadow:0 24px 96px #000b;scrollbar-color:#58507b #0d0e22;scroll-padding-top:70px;--arMint:#70ffe7;--arGray:#bbc0de;--arLine:#343354;--arGold:#ffda7d}
+#arDialog,#arDialog *{box-sizing:border-box}
+#arDialog::backdrop{background:#030414d9;backdrop-filter:blur(8px)}
+html:has(#arDialog[open]){overflow:hidden}
+#arDialog :is(h2,h3,p){margin:0;letter-spacing:normal;text-transform:none;line-height:1.3;text-shadow:none}
+#arDialog :focus-visible,#arenaOpen:focus-visible{outline:2px solid var(--arMint,#70ffe7);outline-offset:3px}
+#arDialog button:hover,#arDialog select:hover,#arEnd:hover,#arenaOpen:hover{background:#3a2a57;border-color:#c691ff}
+#arDialog button:disabled{opacity:.52;cursor:default}
+#arDialog button.arPrimary{background:var(--arMint);color:#08172b;border-color:transparent;padding-inline:20px}
+#arDialog button.arPrimary:hover{background:#befff3}
+#arDialog .arCover{position:relative;background:url(arena-cup.svg) right center/auto 100% no-repeat,linear-gradient(108deg,#171439,#301a5d 60%,#1a1245);padding:24px 32px;isolation:isolate}
+#arDialog .arKicker{font:700 13px PassBody,sans-serif;letter-spacing:.15em;color:var(--arGold);text-transform:uppercase}
+#arDialog #arTitle{font:italic 900 clamp(42px,6.2vw,72px)/1 PassDisplay,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:4px 0 10px;color:#fff;text-shadow:0 4px #723bae}
+#arDialog #arTitle span{color:var(--arGold);text-shadow:0 4px #c34a48}
+#arDialog #arPlayer{color:#dfdaff;font-size:15px}
+#arDialog #arClose{position:sticky;float:right;top:14px;right:16px;margin:14px 14px -54px 0;width:40px;border-radius:50%;padding:0;z-index:4;font-size:24px;background:#11122be8}
+#arDialog #arTabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--arLine);padding:0 24px;background:#14142f}
+#arDialog #arTabs button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:16px 13px;background:transparent;color:var(--arGray);font-size:16px}
+#arDialog #arTabs button:is([aria-pressed=true],:hover){color:var(--arMint);border-color:currentColor}
+#arDialog #arBody{padding:24px 30px 28px}
+#arDialog .arLine,#arDialog .arTools,#arDialog .arPerson,#arDialog .arActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#arDialog .arLine{justify-content:space-between;margin-bottom:16px}
+#arDialog .arTools{margin-bottom:20px}
+#arDialog .arTools>label{display:grid;gap:6px;flex:1 1 148px;font-size:14px;color:var(--arGray);min-width:0}
+#arDialog .arTools select,#arDialog input{padding:11px;width:100%;background:#16172f;min-width:0}
+#arDialog input{cursor:text;flex:1 1 160px}
+#arDialog .arTools>.arPrimary{align-self:flex-end;min-height:43px}
+#arDialog h3{font-size:23px;letter-spacing:-.03em}
+#arDialog small,#arDialog .arHelp,#arDialog time{color:var(--arGray);font-size:14px}
+#arDialog .arHelp{margin:12px 0 0;line-height:1.45}
+#arDialog #arMsg:not(:empty){padding:12px 28px;color:#ffdc91;background:#39233a}
+#arDialog .arToggle{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#07091a;border-radius:12px}
+#arDialog .arToggle button{background:transparent;min-height:32px;color:var(--arGray);border:0;padding:7px 12px;font-size:14px}
+#arDialog .arToggle button[aria-pressed=true]{color:white;background:#37305c}
+#arDialog .arToggle button:hover{color:white}
+#arDialog .arPodium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin-bottom:18px}
+#arDialog .arStep{--metal:#ffd672;text-align:center;min-height:158px;position:relative;display:grid;gap:3px;align-content:center;justify-items:center;padding:14px 6px;border-radius:16px;background:linear-gradient(158deg,#443259,#211939);border:1px solid color-mix(in srgb,var(--metal) 47%,#19182d);overflow:hidden}
+#arDialog .arStep:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--metal) 19%,transparent),transparent 72%);pointer-events:none}
+#arDialog .arStep:nth-child(1){grid-column:2;grid-row:1;min-height:186px;background:linear-gradient(#493150,#24182d)}
+#arDialog .arStep:nth-child(2){--metal:#addfff;grid-column:1;grid-row:1;background:linear-gradient(#223352,#151832)}
+#arDialog .arStep:nth-child(3){--metal:#ff9974;grid-column:3;grid-row:1;background:linear-gradient(#472743,#1f1633)}
+#arDialog .arMedal{font:italic 900 29px PassDisplay,sans-serif;position:relative;display:grid;place-items:center;width:50px;height:54px;background:linear-gradient(135deg,#fff,var(--metal) 45%,#221535 170%);color:#281c38;clip-path:polygon(50% 0,98% 24%,98% 76%,50% 100%,2% 76%,2% 24%)}
+#arDialog .arStep strong{font:italic 900 clamp(22px,3vw,34px)/1.1 PassDisplay,sans-serif;color:var(--metal)}
+#arDialog .arStep b{margin-top:5px;font-size:18px}
+#arDialog .arStep.arVacant{opacity:.64;background:#17172c;border:1px dashed #646484}
+#arDialog .arVacant .arMedal{color:#b4a8d7;background:#393457}
+#arDialog .arRow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#171831;border:1px solid #302d50;border-radius:13px;margin:8px 0;padding:13px 15px}
+#arDialog .arRow.arMine{border-color:#45978f;background:#10292e}
+#arDialog .arInfo{flex:1 1 180px}
+#arDialog .arInfo>*{display:block}
+#arDialog .arRow strong{color:var(--arGold);font-size:18px}
+#arDialog .arFace{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;flex-shrink:0;background:#3a305a;color:#d9c7ff;font-weight:700}
+#arDialog .arEmpty{display:grid;justify-items:center;text-align:center;gap:12px;padding:26px 15px;background:linear-gradient(120deg,#1d1b3d,#14142c);border-radius:16px;border:1px dashed #484468}
+#arDialog .arEmpty p{color:var(--arGray);max-width:500px}
+#arDialog .arEmpty svg{height:36px;width:36px;color:var(--arMint)}
+#arDialog .arPoster{width:54px;border-radius:8px;align-self:stretch;object-fit:cover;max-height:78px}
+#arDialog .arBig{font:italic 900 clamp(40px,6vw,65px) PassDisplay,sans-serif;color:var(--arGold)}
+#arDialog .arRow+.arLine{margin-top:25px}
+@media(max-width:1050px){
+ header .wrap:has(#arenaOpen:not([hidden])) .git{display:none}
+}
+@media(max-width:800px){
+ #arDialog .arCover{background-size:45% auto,cover;background-position:92% center,center;padding:22px}
+ #arDialog #arBody{padding:18px}
+ #arDialog #arTabs{padding:0 12px;gap:3px}
+ #arDialog #arTabs button{font-size:14px;padding:13px 7px}
+}
+@media(max-width:620px){
+ #arDialog .arCover{padding:18px 14px;background-size:225px auto,cover;background-position:right -16px bottom,center}
+ #arDialog #arTitle{font-size:clamp(30px,7vw,41px)}
+ #arDialog #arPlayer{max-width:60%}
+ #arDialog #arTabs button{padding:12px 5px;flex:1 1 auto}
+ #arDialog #arTabs button svg{display:none}
+ #arDialog #arBody{padding:14px}
+ #arDialog .arTools>label{flex:1 1 40%}
+ #arDialog .arTools{gap:8px}
+ #arDialog .arTools>.arPrimary{flex:1 1 40%;padding:10px}
+ #arDialog .arPodium{gap:5px}
+ #arDialog .arStep b{font-size:14px}
+ #arDialog .arStep strong{font-size:19px}
+ #arDialog .arRow{gap:8px;padding:11px}
+ #arDialog .arStep{min-height:130px}
+ #arDialog .arStep:nth-child(1){min-height:152px}
+ #arDialog .arMedal{height:40px;width:37px;font-size:22px}
+ #arenaOpen{padding:8px;margin-right:0}
+ header .wrap:has(#arenaOpen:not([hidden])) #arenaOpen{margin:0}
+ header .wrap:has(#arenaOpen:not([hidden])) .brand{width:100%;justify-content:center}
+ header .wrap:has(#arenaOpen:not([hidden])){justify-content:center}
+ .gaBar:has(#arenaOpen:not([hidden])){justify-content:center}
+ .gaBar:has(#arenaOpen:not([hidden])) #gamingHome{width:100%;text-align:center}
+}
+#arDialog .arMedal{--metal:var(--arGold)}
+#arDialog .arStep .arMedal{--metal:inherit}
+#arDialog .arMetal2{--metal:#addfff}
+#arDialog .arMetal3{--metal:#ff9974}
+#gpDialog .gpStamp.arFounder{display:none}
+html[data-arena-founder] #gpDialog .gpStamp.arFounder{display:flex;grid-column:1/-1;background:linear-gradient(112deg,#302359 16%,#622c63 34%,#224a60 53%,#503572 67%,#302359 84%);background-size:230% 100%;border:1px solid #ffc575;color:white}
+html[data-arena-founder] #gpDialog .arFounder .gpGlyph{background:linear-gradient(125deg,#fff3ab,#fcbf65,#ff9cb5)}
+html[data-arena-founder] #gpDialog .arFounder small{color:#ffdc91}
+@media(prefers-reduced-motion:no-preference){
+ html[data-arena-founder] #gpDialog .gpStamp.arFounder{animation:arShine 7s ease-in-out infinite alternate}
+ @keyframes arShine{to{background-position:100% 0}}
+}
+@media(max-width:620px){
+ .gaBar #arenaOpen{margin-left:0}
+ #arDialog #arPlayer{font-size:13px}
+ #arDialog .arTools select{font-size:14px;padding-inline:6px}
+}
+@media(max-width:360px){
+ #arDialog .arCover{background-size:186px auto,cover}
+ #arDialog .arTools>label{flex:1 1 100%}
+ #arDialog #arTabs button{flex:1 1 26%}
+}

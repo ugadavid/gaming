@@ -1,5 +1,7 @@
 # API Gaming
 
+**Version actuelle** · [Installer Gaming Arena V21 sur OVH](V21.md). Pour une installation complète, suivre ce guide avec les trois scripts SQL et les fichiers privés indiqués. Les sections antérieures documentent les versions précédentes.
+
 **Pour la V19, suivre le [guide des comptes Gaming et de mise à jour OVH](V19.md).** Il décrit la migration additive depuis la V18, les fichiers privés et les tests. Les instructions ci-dessous documentent la livraison V18 historique et son contrat invité.
 
 # Rift Arcade V18 · Mise en service de la galerie

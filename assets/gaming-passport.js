@@ -104,6 +104,10 @@
    if(!earned){const bar=node('progress');bar.max=target;bar.value=value;bar.setAttribute('aria-label',name);desc.append(bar)}
    cell.append(mark(symbol),desc);grid.append(cell);
   }
+  const founder=node('article','gpStamp earned arFounder');
+  const label=node('div');
+  label.append(node('small','','Gaming · Fondateur · Hors série'),node('b','','Bâtisseur d’univers'),node('span','','Passer plus de temps à créer des jeux qu’à y jouer.'));
+  founder.append(mark('crown'),label);grid.prepend(founder);
   return grid;
  }
  function journal(){

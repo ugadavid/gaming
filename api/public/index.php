@@ -56,8 +56,10 @@ try {
     $cfg=require $path;
     require $base.'/accounts.php';
     require $base.'/community.php';
+    require $base.'/arena.php';
     $cfg['hourly']+=['register'=>6,'login'=>30,'logout'=>100,'save'=>360,'profile'=>20,'vote'=>180,
-                      'decide'=>240,'scoreVisibility'=>120,'withdraw'=>30,'deleteAccount'=>6];
+                      'decide'=>240,'scoreVisibility'=>120,'withdraw'=>30,'deleteAccount'=>6,
+                      'arenaPost'=>120,'arenaLink'=>60,'arenaClose'=>90,'arenaRead'=>180,'arenaVisibility'=>240];
     $origin=$_SERVER['HTTP_ORIGIN']??'';
     $method=$_SERVER['REQUEST_METHOD'];
     if ($origin!=='') {
@@ -84,9 +86,11 @@ try {
     if ($method==='GET') {
         accountAction($action,null);
         communityAction($action,null);
+        arenaAction($action,null);
         if ($action==='health') {
-            foreach (['rift_boards','rift_scores','rift_limits','gaming_users','gaming_sessions','gaming_saves','rift_authors','rift_votes','rift_hidden_scores'] as $name) sql("SELECT 1 FROM $name LIMIT 0");
-            respond(['api'=>1,'gaming'=>19,'writable'=>(bool)$cfg['writable'],'moderated'=>(bool)$cfg['moderate']]);
+            foreach (['rift_boards','rift_scores','rift_limits','gaming_users','gaming_sessions','gaming_saves','rift_authors','rift_votes','rift_hidden_scores',
+                      'gaming_links','arena_runs','arena_duels','gaming_alerts'] as $name) sql("SELECT 1 FROM $name LIMIT 0");
+            respond(['api'=>1,'gaming'=>21,'writable'=>(bool)$cfg['writable'],'moderated'=>(bool)$cfg['moderate']]);
         }
         if ($action==='board') {
             $row=sql("SELECT id,title,author,description,plan FROM rift_boards WHERE id=? AND state='public'",[id32($_GET['id']??null)])->fetch();
@@ -110,7 +114,8 @@ try {
     }
     if ($origin==='') fail(403,'Origine requise.');
     if (!$cfg['writable'] && !in_array($action,['logout','login'],true)) fail(503,'Publications en pause.');
-    if (!in_array($action,['publish','remove','score','login','register','profile','logout','save','deleteAccount','withdraw','vote','decide','scoreVisibility'],true)) fail(404,'Action inconnue.');
+    if (!in_array($action,['publish','remove','score','login','register','profile','logout','save','deleteAccount','withdraw','vote','decide','scoreVisibility',
+                           'arenaPost','arenaLink','arenaClose','arenaRead','arenaVisibility'],true)) fail(404,'Action inconnue.');
     if (strtolower(trim(explode(';',$_SERVER['CONTENT_TYPE']??'')[0]))!=='application/json') fail(415,'JSON requis.');
     $max=match($action){'publish'=>520000,'save'=>8200000,default=>1024};
     if ((int)($_SERVER['CONTENT_LENGTH']??0)>$max) fail(413,'Envoi trop volumineux.');
@@ -122,6 +127,7 @@ try {
     check(is_array($in));
     accountAction($action,$in);
     communityAction($action,$in);
+    arenaAction($action,$in);
     if ($action==='score') {
         $request=id32($in['submission']??null);
         $player=label($in['player']??null,24);
